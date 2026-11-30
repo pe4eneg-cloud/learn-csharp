@@ -9,172 +9,80 @@ const lessons = [
   { id: 6, title: 'Массивы и списки', description: 'Скоро будет доступно.', locked: true },
 ];
 
-export default function Home() {
+export default function LessonsPage() {
   return (
     <main className="min-h-screen bg-white text-slate-900 antialiased">
-      
-      <nav className="flex items-center justify-between px-8 py-8 max-w-7xl mx-auto border-b border-slate-100">
-        <div className="text-lg font-semibold tracking-tight">
-          CSharp<span className="text-slate-400">.Learn</span>
-        </div>
-        <Link
-          href="/lessons"
-          className="bg-slate-900 text-white px-5 py-2.5 rounded-md text-sm font-medium hover:bg-slate-800 transition-colors"
-        >
-          Все уроки &rarr;
-        </Link>
-      </nav>
-
-      <section className="px-8 py-24 md:py-32 max-w-4xl mx-auto">
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-[1.1] mb-8">
-          Основы C# с примерами из <span className="text-blue-600">Unity</span>
-        </h1>
-        <p className="text-lg md:text-xl text-slate-600 mb-12 max-w-2xl leading-relaxed">
-          Освойте фундамент объектно-ориентированного программирования без скучной зубрежки. 
-          Мы разбираем классы, конструкторы и методы C#, подкрепляя каждую теорию наглядными 
-          примерами из Unity.
-        </p>
-        <Link
-          href="/lessons"
-          className="inline-flex items-center bg-slate-900 text-white px-6 py-3 rounded-md text-base font-medium hover:bg-slate-800 transition-colors"
-        >
-          Начать обучение
-        </Link>
-      </section>
-
-      <section className="px-8 py-20 max-w-7xl mx-auto border-t border-slate-100">
-        <div className="grid md:grid-cols-3 gap-12 md:gap-8">
-          
-          <div className="space-y-4">
-            <span className="text-sm font-mono text-slate-400">01</span>
-            <h3 className="text-lg font-semibold">Понятная теория</h3>
-            <p className="text-slate-600 leading-relaxed">
-              Разбираем сложные концепции ООП простым языком, адаптированным для школьников и студентов.
-            </p>
-          </div>
-          
-          <div className="space-y-4">
-            <span className="text-sm font-mono text-slate-400">02</span>
-            <h3 className="text-lg font-semibold">Практика в Unity</h3>
-            <p className="text-slate-600 leading-relaxed">
-              Каждая тема подкрепляется видеоуроками, где мы пишем код и сразу видим результат в редакторе.
-            </p>
-          </div>
-          
-          <div className="space-y-4">
-            <span className="text-sm font-mono text-slate-400">03</span>
-            <h3 className="text-lg font-semibold">Чистый код</h3>
-            <p className="text-slate-600 leading-relaxed">
-              Учимся писать правильные классы и конструкторы, используя стандарты настоящих разработчиков.
-            </p>
-          </div>
-
-        </div>
-      </section>
-
-      <section className="px-8 py-20 max-w-4xl mx-auto border-t border-slate-100">
-        <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-10">Программа курса</h2>
-
-        <div className="border-t border-slate-200">
-          {lessons.map((lesson) => (
-            <article key={lesson.id} className="border-b border-slate-200 py-8 flex items-start justify-between gap-6">
-              <div className="flex-1">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-sm font-mono text-slate-400">{String(lesson.id).padStart(2, '0')}</span>
-                  {lesson.locked && <span className="text-xs px-2 py-0.5 bg-slate-100 text-slate-500 rounded">В разработке</span>}
-                </div>
-                <h3 className="text-xl font-semibold mb-2">{lesson.title}</h3>
-                <p className="text-slate-600">{lesson.description}</p>
-              </div>
-              <div className="shrink-0 pt-1">
-                {lesson.locked ? (
-                  <span className="text-sm text-slate-400">—</span>
-                ) : (
-                  <Link href={`/lessons/${lesson.id}`} className="text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors">
-                    Открыть &rarr;
-                  </Link>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-12 flex flex-col items-center text-center">
-          <p className="text-slate-600 mb-6 max-w-md leading-relaxed">
-            Это только начало. Курс постоянно пополняется новыми уроками — от основ до продвинутых тем по ООП и Unity.
-          </p>
-          <Link
-            href="/lessons"
-            className="inline-flex items-center bg-blue-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-700 transition-colors shadow-lg shadow-blue-600/20"
-          >
-            Смотреть все уроки &rarr;
+      <div className="flex">
+        <aside className="hidden lg:flex flex-col w-72 shrink-0 border-r border-slate-100 px-6 py-8 sticky top-0 h-screen overflow-y-auto">
+          <Link href="/" className="text-lg font-semibold tracking-tight mb-6">
+            CSharp<span className="text-slate-400">.Learn</span>
           </Link>
-        </div>
-      </section>
-
-      <section className="px-8 py-20 max-w-4xl mx-auto border-t border-slate-100">
-        <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4 text-center">Написать автору</h2>
-        <p className="text-center text-slate-600 mb-10">Нашёл ошибку, есть идея для урока или просто хочешь сказать спасибо? Напиши — отвечу лично.</p>
-
-        <form
-          action="https://formspree.io/f/xppdgqzq?next=https://learn-csharp-gilt.vercel.app/thanks"
-          method="POST"
-          className="max-w-xl mx-auto space-y-4"
-        >
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Имя</label>
-            <input
-              type="text"
-              name="name"
-              required
-              className="w-full px-4 py-2 border border-slate-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="Как тебя зовут?"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Email (не публикуется)</label>
-            <input
-              type="email"
-              name="email"
-              required
-              className="w-full px-4 py-2 border border-slate-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="your@email.com"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Сообщение</label>
-            <textarea
-              name="message"
-              required
-              rows={4}
-              className="w-full px-4 py-2 border border-slate-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
-              placeholder="Ошибка в уроке, идея, вопрос или просто отзыв..."
-            />
-          </div>
-
-          <button
-            type="submit"
-            className="w-full bg-blue-600 text-white px-6 py-3 rounded-md font-medium hover:bg-blue-700 transition-colors"
+          <div className="text-xs uppercase tracking-wider text-slate-400 mb-3">Уроки</div>
+          <nav className="flex flex-col gap-1 mb-8">
+            {lessons.map((l) => (
+              <Link
+                key={l.id}
+                href={l.locked ? '#' : `/lessons/${l.id}`}
+                className={`text-sm px-3 py-2 rounded-md transition-colors ${
+                  l.locked
+                    ? 'text-slate-300 cursor-not-allowed'
+                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                }`}
+              >
+                {String(l.id).padStart(2, '0')}. {l.title}
+              </Link>
+            ))}
+          </nav>
+          <Link 
+            href="/" 
+            className="mt-auto bg-slate-900 text-white px-5 py-2.5 rounded-md text-sm font-medium hover:bg-slate-800 transition-colors text-center"
           >
-            Отправить
-          </button>
-        </form>
-      </section>
+            &larr; На главную
+          </Link>
+        </aside>
 
-      <footer className="px-8 py-10 max-w-7xl mx-auto border-t border-slate-100 flex flex-col md:flex-row justify-between items-center text-sm text-slate-500 gap-4">
-        <p>© 2026 CSharp.Learn. Учебный проект.</p>
-        <a 
-          href="https://t.me/OblivionEmbrace1" 
-          target="_blank" 
-          rel="noopener noreferrer"
-          className="font-medium text-slate-600 hover:text-blue-600 transition-colors"
-        >
-          Написать в Telegram
-        </a>
-      </footer>
+        <div className="flex-1 min-w-0">
+          <nav className="flex items-center justify-between px-8 py-6 border-b border-slate-100 lg:hidden">
+            <Link href="/" className="text-lg font-semibold tracking-tight">
+              CSharp<span className="text-slate-400">.Learn</span>
+            </Link>
+            <Link href="/" className="text-sm text-slate-600 hover:text-slate-900">
+              &larr; Главная
+            </Link>
+          </nav>
 
+          <section className="px-8 py-16 max-w-3xl">
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Все уроки</h1>
+            <p className="text-lg text-slate-600">Курс по основам C# с практическими примерами в Unity.</p>
+          </section>
+
+          <section className="px-8 pb-24 max-w-3xl">
+            <div className="border-t border-slate-200">
+              {lessons.map((lesson) => (
+                <article key={lesson.id} className="border-b border-slate-200 py-8 flex items-start justify-between gap-6">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-3 mb-2">
+                      <span className="text-sm font-mono text-slate-400">{String(lesson.id).padStart(2, '0')}</span>
+                      {lesson.locked && <span className="text-xs px-2 py-0.5 bg-slate-100 text-slate-500 rounded">В разработке</span>}
+                    </div>
+                    <h2 className="text-xl font-semibold mb-2">{lesson.title}</h2>
+                    <p className="text-slate-600">{lesson.description}</p>
+                  </div>
+                  <div className="shrink-0 pt-1">
+                    {lesson.locked ? (
+                      <span className="text-sm text-slate-400">—</span>
+                    ) : (
+                      <Link href={`/lessons/${lesson.id}`} className="text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors">
+                        Открыть &rarr;
+                      </Link>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        </div>
+      </div>
     </main>
   );
 }

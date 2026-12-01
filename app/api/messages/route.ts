@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false }, { status: 500 });
     }
 
-    return NextResponse.redirect(new URL('/thanks', request.url));
+    return NextResponse.redirect(new URL('/thanks', request.url), 303);
   } catch (error) {
     console.error('Error:', error);
     return NextResponse.json({ success: false }, { status: 500 });

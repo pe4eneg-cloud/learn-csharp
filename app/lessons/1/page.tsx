@@ -29,7 +29,8 @@ export default function Lesson1Page() {
   return (
     <main className="min-h-screen bg-white text-slate-900 antialiased">
       <div className="flex">
-        <aside className="hidden lg:flex flex-col w-72 shrink-0 border-r border-slate-100 px-6 py-8 sticky top-0 h-screen overflow-y-auto">
+        {/* Левый сайдбар - только навигация */}
+        <aside className="hidden lg:flex flex-col w-64 shrink-0 border-r border-slate-100 px-6 py-8 sticky top-0 h-screen overflow-y-auto">
           <Link href="/" className="text-lg font-semibold tracking-tight mb-6">
             CSharp<span className="text-slate-400">.Learn</span>
           </Link>
@@ -66,34 +67,13 @@ export default function Lesson1Page() {
             ))}
           </nav>
 
-          <div className="text-xs uppercase tracking-wider text-slate-400 mb-3">Памятка</div>
-          <div className="bg-slate-50 rounded-lg p-4 mb-6 border border-slate-100">
-            <ul className="space-y-3">
-              {cheatSheet.map((item) => (
-                <li key={item.type} className="text-sm">
-                  <div className="flex items-baseline gap-2">
-                    <code className="font-mono text-blue-600 font-semibold">{item.type}</code>
-                    <span className="text-slate-500 text-xs">{item.desc}</span>
-                  </div>
-                  <code className="block font-mono text-xs text-slate-700 mt-1 bg-white px-2 py-1 rounded border border-slate-200">
-                    {item.example}
-                  </code>
-                  {item.note && (
-                    <div className="text-xs text-amber-700 mt-1 flex items-center gap-1">
-                      <span>⚠</span> {item.note}
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-
           <Link href="/lessons" className="mt-auto text-sm text-slate-500 hover:text-slate-900 transition-colors">
             &larr; К списку уроков
           </Link>
         </aside>
 
-        <article className="flex-1 min-w-0 px-8 py-16 max-w-3xl">
+        {/* Основной контент - пошире */}
+        <article className="flex-1 min-w-0 px-8 py-16 max-w-4xl">
           <header className="mb-12">
             <div className="text-sm font-mono text-slate-400 mb-3">Урок 01</div>
             <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Типы данных в C#</h1>
@@ -205,6 +185,31 @@ public class PlayerStats : MonoBehaviour
             </Link>
           </nav>
         </article>
+
+        {/* Правый сайдбар - памятки */}
+        <aside className="hidden xl:block w-64 shrink-0 border-l border-slate-100 px-6 py-8 sticky top-0 h-screen overflow-y-auto">
+          <div className="text-xs uppercase tracking-wider text-slate-400 mb-3">Памятка</div>
+          <div className="bg-slate-50 rounded-lg p-4 border border-slate-100">
+            <ul className="space-y-3">
+              {cheatSheet.map((item) => (
+                <li key={item.type} className="text-sm">
+                  <div className="flex items-baseline gap-2">
+                    <code className="font-mono text-blue-600 font-semibold">{item.type}</code>
+                    <span className="text-slate-500 text-xs">{item.desc}</span>
+                  </div>
+                  <code className="block font-mono text-xs text-slate-700 mt-1 bg-white px-2 py-1 rounded border border-slate-200">
+                    {item.example}
+                  </code>
+                  {item.note && (
+                    <div className="text-xs text-amber-700 mt-1 flex items-center gap-1">
+                      <span>⚠</span> {item.note}
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
       </div>
     </main>
   );

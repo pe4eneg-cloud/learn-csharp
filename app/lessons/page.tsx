@@ -53,7 +53,7 @@ export default function LessonsPage() {
 
           <section className="px-8 py-16 max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Все уроки</h1>
-            <p className="text-lg text-slate-600">Курс по основам C# с практическими примерами в Unity.</p>
+            <p className="text-lg text-slate-600">Курс по основам UNITY с практическими примерами в C#.</p>
           </section>
 
           <section className="px-8 pb-24 max-w-3xl">

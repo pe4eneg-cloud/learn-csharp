@@ -66,6 +66,29 @@ export default function Home() {
         </div>
       </section>
 
+            {/* Форма обратной связи */}
+      <section className="px-6 md:px-12 py-20 max-w-4xl mx-auto border-t border-slate-100">
+        <h2 className="text-3xl font-bold tracking-tight mb-4 text-center">Написать автору</h2>
+        <p className="text-center text-slate-600 mb-10">Нашёл ошибку или есть идея для урока? Напиши.</p>
+
+        <form
+          action="/api/messages"
+          method="POST"
+          className="space-y-4 max-w-xl mx-auto"
+        >
+          <input type="text" name="name" required placeholder="Имя"
+            className="w-full px-4 py-2 border border-slate-300 rounded-md text-sm" />
+          <input type="email" name="email" required placeholder="Email"
+            className="w-full px-4 py-2 border border-slate-300 rounded-md text-sm" />
+          <textarea name="message" required rows={4} placeholder="Сообщение"
+            className="w-full px-4 py-2 border border-slate-300 rounded-md text-sm resize-none" />
+          <button type="submit"
+            className="w-full bg-blue-600 text-white px-6 py-3 rounded-md font-medium hover:bg-blue-700">
+            Отправить
+          </button>
+        </form>
+      </section>
+
       {/* Подвал */}
      <footer className="px-6 md:px-12 py-10 max-w-7xl mx-auto border-t border-slate-100 flex flex-col md:flex-row justify-between items-center text-sm text-slate-500 gap-4">
         <p>© 2026 CSharp.Learn. Учебный проект.</p>

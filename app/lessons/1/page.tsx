@@ -24,7 +24,7 @@ const cheatSheet = [
   { type: 'bool', desc: 'true / false', example: 'bool alive = true;' },
   { type: 'char', desc: 'один символ', example: "char c = 'A';", note: 'в одинарных кавычках' },
 ];
-
+ 
 export default function Lesson1Page() {
   return (
     <main className="min-h-screen bg-white text-slate-900 antialiased">

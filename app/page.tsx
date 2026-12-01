@@ -94,7 +94,7 @@ export default function Home() {
         <p>© 2026 CSharp.Learn. Учебный проект.</p>
         
         <a 
-          href="https://t.me/OblivionEmbrace1" 
+          href="https://t.me/" 
           target="_blank" 
           rel="noopener noreferrer"
           className="font-medium text-slate-600 hover:text-blue-600 transition-colors"

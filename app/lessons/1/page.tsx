@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import MobileMenu from '@/components/MobileMenu';
 
 const lessons = [
   { id: 1, title: 'Типы данных в C#', description: 'Разбираем int, float, string, bool и другие типы на примерах из Unity.' },
@@ -71,6 +72,9 @@ export default function Lesson1Page() {
             &larr; К списку уроков
           </Link>
         </aside>
+
+        {/* Мобильные бургеры */}
+        <MobileMenu toc={toc} cheatSheet={cheatSheet} />
 
         {/* Основной контент - пошире */}
         <article className="flex-1 min-w-0 px-8 py-16 max-w-4xl">

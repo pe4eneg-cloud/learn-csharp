@@ -11,65 +11,69 @@ const lessons = [
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white text-slate-900 antialiased">
-      
-      {/* Навигация */}
-      <nav className="flex items-center justify-between px-6 md:px-12 py-8 max-w-7xl mx-auto border-b border-slate-100">
-        <div className="text-lg font-semibold tracking-tight">
-          CSharp<span className="text-slate-400">.Learn</span>
-        </div>
-        <div className="flex items-center gap-6">
-          <Link href="/lessons" className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">
-            C# &rarr;
+    <main className="min-h-screen bg-[#FFEEE0] text-[#4A3728] antialiased">
+
+      {/* Навигация — тёмно-синяя плашка как в макете */}
+      <nav className="bg-[#25344F]">
+        <div className="flex items-center justify-between px-6 md:px-12 py-4 max-w-7xl mx-auto">
+          <Link href="/" className="bg-white text-[#25344F] font-heading text-sm font-bold tracking-[0.2em] uppercase px-4 py-1.5 rounded">
+            CSharp.Learn
           </Link>
-          <Link href="/unity" className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">
-            Unity &rarr;
-          </Link>
+          <div className="flex items-center gap-6">
+            <Link href="/lessons" className="text-sm font-medium text-[#D8B993] hover:text-white transition-colors">
+              C# &rarr;
+            </Link>
+            <Link href="/unity" className="text-sm font-medium text-[#D8B993] hover:text-white transition-colors">
+              Unity &rarr;
+            </Link>
+          </div>
         </div>
       </nav>
 
-      {/* Главный экран */}
-      <section className="px-6 md:px-12 py-24 md:py-32 max-w-4xl mx-auto">
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-[1.1] mb-8">
-          Основы C# с примерами из Unity
-        </h1>
-        <p className="text-lg md:text-xl text-slate-600 mb-12 max-w-2xl leading-relaxed">
-          Освойте фундамент объектно-ориентированного программирования без скучной зубрежки. 
-          Мы разбираем классы, конструкторы и методы C#, подкрепляя каждую теорию наглядными 
-          примерами из Unity.
-        </p>
-        <Link
-          href="/lessons"
-          className="inline-flex items-center bg-slate-900 text-white px-6 py-3 rounded-md text-base font-medium hover:bg-slate-800 transition-colors"
-        >
-          Начать обучение
-        </Link>
+      {/* Hero — tan-карточка */}
+      <section className="px-6 md:px-12 py-12 max-w-5xl mx-auto">
+        <div className="bg-[#D8B993] rounded-2xl p-10 md:p-16">
+          <h1 className="text-4xl md:text-6xl leading-[1.05] mb-6 text-[#25344F]">
+            Основы C# с примерами из Unity
+          </h1>
+          <p className="text-lg md:text-xl text-[#4A3728] mb-10 max-w-2xl leading-relaxed">
+            Освойте фундамент объектно-ориентированного программирования без скучной зубрежки.
+            Мы разбираем классы, конструкторы и методы C#, подкрепляя каждую теорию наглядными
+            примерами из Unity.
+          </p>
+          <Link
+            href="/lessons"
+            className="inline-flex items-center bg-[#3B4FD8] text-white px-6 py-3 rounded-md text-base font-medium hover:bg-[#2E3FB0] transition-colors"
+          >
+            Начать обучение
+          </Link>
+        </div>
       </section>
 
-      {/* Блок преимуществ */}
-      <section className="px-6 md:px-12 py-20 max-w-7xl mx-auto border-t border-slate-100">
-        <div className="grid md:grid-cols-3 gap-12 md:gap-8">
-          
-          <div className="space-y-4">
-            <span className="text-sm font-mono text-slate-400">01</span>
-            <h3 className="text-lg font-semibold">Понятная теория</h3>
-            <p className="text-slate-600 leading-relaxed">
+      {/* Преимущества — кремовые карточки с рамкой */}
+      <section className="px-6 md:px-12 py-12 max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-6">
+
+          <div className="bg-[#FFF7EE] border border-[#D8B993] rounded-xl p-6 space-y-3">
+            <span className="font-heading text-2xl text-[#25344F]">01</span>
+            <h3 className="text-lg font-semibold text-[#25344F]">Понятная теория</h3>
+            <p className="text-[#6F4D38] leading-relaxed text-sm">
               Разбираем сложные концепции ООП простым языком, адаптированным для школьников и студентов.
             </p>
           </div>
-          
-          <div className="space-y-4">
-            <span className="text-sm font-mono text-slate-400">02</span>
-            <h3 className="text-lg font-semibold">Практика в Unity</h3>
-            <p className="text-slate-600 leading-relaxed">
+
+          <div className="bg-[#FFF7EE] border border-[#D8B993] rounded-xl p-6 space-y-3">
+            <span className="font-heading text-2xl text-[#25344F]">02</span>
+            <h3 className="text-lg font-semibold text-[#25344F]">Практика в Unity</h3>
+            <p className="text-[#6F4D38] leading-relaxed text-sm">
               Каждая тема подкрепляется видеоуроками, где мы пишем код и сразу видим результат в редакторе.
             </p>
           </div>
-          
-          <div className="space-y-4">
-            <span className="text-sm font-mono text-slate-400">03</span>
-            <h3 className="text-lg font-semibold">Чистый код</h3>
-            <p className="text-slate-600 leading-relaxed">
+
+          <div className="bg-[#FFF7EE] border border-[#D8B993] rounded-xl p-6 space-y-3">
+            <span className="font-heading text-2xl text-[#25344F]">03</span>
+            <h3 className="text-lg font-semibold text-[#25344F]">Чистый код</h3>
+            <p className="text-[#6F4D38] leading-relaxed text-sm">
               Учимся писать правильные классы и конструкторы, используя стандарты настоящих разработчиков.
             </p>
           </div>
@@ -78,25 +82,25 @@ export default function Home() {
       </section>
 
       {/* Программа курса */}
-      <section className="px-6 md:px-12 py-20 max-w-4xl mx-auto border-t border-slate-100">
-        <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-10">Программа курса</h2>
+      <section className="px-6 md:px-12 py-12 max-w-4xl mx-auto">
+        <h2 className="text-3xl md:text-4xl mb-8 text-[#25344F]">Программа курса</h2>
 
-        <div className="border-t border-slate-200">
+        <div className="border-t border-[#D8B993]">
           {lessons.map((lesson) => (
-            <article key={lesson.id} className="border-b border-slate-200 py-8 flex items-start justify-between gap-6">
+            <article key={lesson.id} className="border-b border-[#D8B993] py-8 flex items-start justify-between gap-6">
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="text-sm font-mono text-slate-400">{String(lesson.id).padStart(2, '0')}</span>
-                  {lesson.locked && <span className="text-xs px-2 py-0.5 bg-slate-100 text-slate-500 rounded">В разработке</span>}
+                  <span className="font-heading text-base text-[#677B91]">{String(lesson.id).padStart(2, '0')}</span>
+                  {lesson.locked && <span className="text-xs px-2 py-0.5 bg-[#D8B993]/40 text-[#6F4D38] rounded">В разработке</span>}
                 </div>
-                <h3 className="text-xl font-semibold mb-2">{lesson.title}</h3>
-                <p className="text-slate-600">{lesson.description}</p>
+                <h3 className="text-xl font-semibold mb-2 text-[#25344F]">{lesson.title}</h3>
+                <p className="text-[#6F4D38]">{lesson.description}</p>
               </div>
               <div className="shrink-0 pt-1">
                 {lesson.locked ? (
-                  <span className="text-sm text-slate-400">—</span>
+                  <span className="text-sm text-[#B0A08A]">—</span>
                 ) : (
-                  <Link href={`/lessons/${lesson.id}`} className="text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors">
+                  <Link href={`/lessons/${lesson.id}`} className="text-sm font-medium text-[#622024] hover:text-[#4A3728] transition-colors">
                     Открыть &rarr;
                   </Link>
                 )}
@@ -106,82 +110,85 @@ export default function Home() {
         </div>
 
         <div className="mt-12 flex flex-col items-center text-center">
-          <p className="text-slate-600 mb-6 max-w-md leading-relaxed">
+          <p className="text-[#6F4D38] mb-6 max-w-md leading-relaxed">
             Это только начало. Курс постоянно пополняется новыми уроками — от основ до продвинутых тем по ООП и Unity.
           </p>
           <Link
             href="/lessons"
-            className="inline-flex items-center bg-blue-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-700 transition-colors shadow-lg shadow-blue-600/20"
+            className="inline-flex items-center bg-[#3B4FD8] text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-[#2E3FB0] transition-colors shadow-lg shadow-[#3B4FD8]/20"
           >
             Смотреть все уроки &rarr;
           </Link>
         </div>
       </section>
 
-      {/* Форма обратной связи */}
-      <section className="px-6 md:px-12 py-20 max-w-4xl mx-auto border-t border-slate-100">
-        <h2 className="text-3xl font-bold tracking-tight mb-4 text-center">Написать автору</h2>
-        <p className="text-center text-slate-600 mb-10">Нашёл ошибку или есть идея для урока? Напиши.</p>
+      {/* Форма обратной связи — tan-карточка */}
+      <section className="px-6 md:px-12 py-12 max-w-4xl mx-auto">
+        <div className="bg-[#D8B993] rounded-2xl p-10 md:p-14">
+          <h2 className="text-3xl md:text-4xl mb-3 text-center text-[#25344F]">Написать автору</h2>
+          <p className="text-center text-[#4A3728] mb-10">Нашёл ошибку или есть идея для урока? Напиши.</p>
 
-        <form
-          action="/api/messages"
-          method="POST"
-          className="space-y-4 max-w-xl mx-auto"
-        >
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Имя</label>
-            <input
-              type="text"
-              name="name"
-              required
-              className="w-full px-4 py-2 border border-slate-300 rounded-md text-sm"
-              placeholder="Как тебя зовут?"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Email</label>
-            <input
-              type="email"
-              name="email"
-              required
-              className="w-full px-4 py-2 border border-slate-300 rounded-md text-sm"
-              placeholder="your@email.com"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Сообщение</label>
-            <textarea
-              name="message"
-              required
-              rows={4}
-              className="w-full px-4 py-2 border border-slate-300 rounded-md text-sm resize-none"
-              placeholder="Ошибка, идея или вопрос..."
-            />
-          </div>
-
-          <button
-            type="submit"
-            className="w-full bg-blue-600 text-white px-6 py-3 rounded-md font-medium hover:bg-blue-700"
+          <form
+            action="/api/messages"
+            method="POST"
+            className="space-y-4 max-w-xl mx-auto"
           >
-            Отправить
-          </button>
-        </form>
+            <div>
+              <label className="block text-sm font-medium text-[#4A3728] mb-1">Имя</label>
+              <input
+                type="text"
+                name="name"
+                required
+                className="w-full px-4 py-2.5 border border-[#C9A87C] bg-[#FFEEE0] rounded-md text-sm text-[#25344F] placeholder-[#B0A08A] focus:outline-none focus:ring-2 focus:ring-[#3B4FD8]"
+                placeholder="Как тебя зовут?"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-[#4A3728] mb-1">Email</label>
+              <input
+                type="email"
+                name="email"
+                required
+                className="w-full px-4 py-2.5 border border-[#C9A87C] bg-[#FFEEE0] rounded-md text-sm text-[#25344F] placeholder-[#B0A08A] focus:outline-none focus:ring-2 focus:ring-[#3B4FD8]"
+                placeholder="your@email.com"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-[#4A3728] mb-1">Сообщение</label>
+              <textarea
+                name="message"
+                required
+                rows={4}
+                className="w-full px-4 py-2.5 border border-[#C9A87C] bg-[#FFEEE0] rounded-md text-sm text-[#25344F] placeholder-[#B0A08A] focus:outline-none focus:ring-2 focus:ring-[#3B4FD8] resize-none"
+                placeholder="Ошибка, идея или вопрос..."
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="w-full bg-[#3B4FD8] text-white px-6 py-3 rounded-md font-medium hover:bg-[#2E3FB0] transition-colors"
+            >
+              Отправить
+            </button>
+          </form>
+        </div>
       </section>
 
-      {/* Подвал */}
-      <footer className="px-6 md:px-12 py-10 max-w-7xl mx-auto border-t border-slate-100 flex flex-col md:flex-row justify-between items-center text-sm text-slate-500 gap-4">
-        <p>© 2026 CSharp.Learn. Учебный проект.</p>
-        
-        <a 
-          href="https://t.me/" 
-          target="_blank" 
-          rel="noopener noreferrer"
-          className="font-medium text-slate-600 hover:text-blue-600 transition-colors"
-        >
-          Связаться в Telegram →
-        </a>
+      {/* Подвал — тёмно-синий */}
+      <footer className="bg-[#25344F] mt-12">
+        <div className="px-6 md:px-12 py-8 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-sm gap-4">
+          <p className="text-[#677B91]">© 2026 CSharp.Learn. Учебный проект.</p>
+          <a
+            href="https://t.me/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-[#D8B993] hover:text-white transition-colors"
+          >
+            Связаться в Telegram →
+          </a>
+        </div>
       </footer>
     </main>
   );

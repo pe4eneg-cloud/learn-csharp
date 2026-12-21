@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import MobileMenu from '@/components/MobileMenu';
 
 const lessons = [
   { id: 1, title: 'Типы данных в C#', description: 'Разбираем int, float, string, bool и другие типы на примерах из Unity.' },
@@ -30,14 +31,15 @@ const cheatSheet = [
 
 export default function Lesson3Page() {
   return (
-    <main className="min-h-screen bg-white text-slate-900 antialiased">
+    <main className="min-h-screen bg-[#FFEEE0] text-[#4A3728] antialiased">
       <div className="flex">
-        <aside className="hidden lg:flex flex-col w-64 shrink-0 border-r border-slate-100 px-6 py-8 sticky top-0 h-screen overflow-y-auto">
-          <Link href="/" className="text-lg font-semibold tracking-tight mb-6">
-            CSharp<span className="text-slate-400">.Learn</span>
+        {/* Левый сайдбар — Space Cadet */}
+        <aside className="hidden lg:flex flex-col w-64 shrink-0 bg-[#25344F] border-r border-[#677B91]/30 px-6 py-8 sticky top-0 h-screen overflow-y-auto">
+          <Link href="/" className="text-lg font-semibold tracking-tight mb-6 text-white">
+            CSharp<span className="text-[#677B91]">.Learn</span>
           </Link>
 
-          <div className="text-xs uppercase tracking-wider text-slate-400 mb-3">Уроки</div>
+          <div className="text-xs uppercase tracking-wider text-[#677B91] mb-3">Уроки</div>
           <nav className="flex flex-col gap-1 mb-8">
             {lessons.map((l) => (
               <Link
@@ -45,10 +47,10 @@ export default function Lesson3Page() {
                 href={l.locked ? '#' : `/lessons/${l.id}`}
                 className={`text-sm px-3 py-2 rounded-md transition-colors ${
                   l.locked
-                    ? 'text-slate-300 cursor-not-allowed'
+                    ? 'text-[#677B91]/40 cursor-not-allowed'
                     : l.id === 3
-                    ? 'bg-slate-50 text-slate-900 font-medium'
-                    : 'text-slate-600 hover:bg-slate-50'
+                    ? 'bg-[#677B91] text-white font-medium'
+                    : 'text-[#D8B993]/80 hover:bg-[#25344F] hover:text-white'
                 }`}
               >
                 {String(l.id).padStart(2, '0')}. {l.title}
@@ -56,75 +58,79 @@ export default function Lesson3Page() {
             ))}
           </nav>
 
-          <div className="text-xs uppercase tracking-wider text-slate-400 mb-3">Содержание</div>
+          <div className="text-xs uppercase tracking-wider text-[#677B91] mb-3">Содержание</div>
           <nav className="flex flex-col gap-1 mb-8">
             {toc.map((item) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className="text-sm px-3 py-2 rounded-md text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors"
+                className="text-sm px-3 py-2 rounded-md text-[#D8B993]/80 hover:bg-[#25344F] hover:text-white transition-colors"
               >
                 {item.label}
               </a>
             ))}
           </nav>
 
-          <Link href="/lessons" className="mt-auto text-sm text-slate-500 hover:text-slate-900 transition-colors">
+          <Link href="/lessons" className="mt-auto text-sm text-[#677B91] hover:text-white transition-colors">
             &larr; К списку уроков
           </Link>
         </aside>
 
+        {/* Мобильные бургеры */}
+        <MobileMenu toc={toc} cheatSheet={cheatSheet} />
+
+        {/* Основной контент */}
         <article className="flex-1 min-w-0 px-8 py-16 max-w-4xl">
           <header className="mb-12">
-            <div className="text-sm font-mono text-slate-400 mb-3">Урок 03</div>
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Условные выражения</h1>
-            <p className="text-lg text-slate-600 leading-relaxed">
+            <div className="text-sm font-mono text-[#677B91] mb-3">Урок 03</div>
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6 text-[#25344F]">Условные выражения</h1>
+            <p className="text-lg text-[#6F4D38] leading-relaxed">
               Учим программу задавать вопросы: "здоровье равно нулю?", "есть ли патроны?", "жив ли враг?".
               Разбираем операции сравнения и логические операторы.
             </p>
           </header>
 
           <section id="theory" className="mb-12 scroll-mt-8">
-            <h2 className="text-2xl font-bold mb-6">Что такое условные выражения?</h2>
-            <p className="text-slate-700 leading-relaxed mb-6">
+            <h2 className="text-2xl font-bold mb-6 text-[#25344F]">Что такое условные выражения?</h2>
+            <p className="text-[#4A3728] leading-relaxed mb-6">
               В прошлом уроке мы считали: складывали урон, делили лут. Результатом всегда было число.
             </p>
-            <p className="text-slate-700 leading-relaxed mb-6">
-              Сегодня другой тип операций — те, которые возвращают не число, а <strong>ответ "да" или "нет"</strong>.
-              То есть <code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm font-mono">true</code> или <code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm font-mono">false</code>.
+            <p className="text-[#4A3728] leading-relaxed mb-6">
+              Сегодня другой тип операций — те, которые возвращают не число, а <strong className="text-[#622024]">ответ "да" или "нет"</strong>.
+              То есть <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded text-sm font-mono text-[#622024]">true</code> или <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded text-sm font-mono text-[#622024]">false</code>.
             </p>
 
-            <div className="bg-slate-50 border border-slate-200 rounded-lg p-5 mb-6">
-              <p className="text-slate-700 mb-3">Примеры из жизни:</p>
-              <ul className="space-y-2 text-slate-700 text-sm">
-                <li>• "5 больше 3?" → <strong>true</strong> (да, больше)</li>
-                <li>• "10 равно 7?" → <strong>false</strong> (нет, не равно)</li>
-                <li>• "здоровье меньше нуля?" → <strong>false</strong> (если health = 50)</li>
+            <div className="bg-[#D8B993]/30 border border-[#D8B993] rounded-lg p-5 mb-6">
+              <p className="text-[#4A3728] mb-3">Примеры из жизни:</p>
+              <ul className="space-y-2 text-[#4A3728] text-sm">
+                <li>• "5 больше 3?" → <strong className="text-[#622024]">true</strong> (да, больше)</li>
+                <li>• "10 равно 7?" → <strong className="text-[#622024]">false</strong> (нет, не равно)</li>
+                <li>• "здоровье меньше нуля?" → <strong className="text-[#622024]">false</strong> (если health = 50)</li>
               </ul>
             </div>
 
-            <p className="text-slate-700 leading-relaxed">
-              Такие выражения называются <strong>условными</strong>. Они бывают двух видов:
-              <strong> операции сравнения</strong> (сравниваем два значения) и
-              <strong> логические операторы</strong> (объединяем несколько условий).
+            <p className="text-[#4A3728] leading-relaxed">
+              Такие выражения называются <strong className="text-[#622024]">условными</strong>. Они бывают двух видов:
+              <strong className="text-[#622024]"> операции сравнения</strong> (сравниваем два значения) и
+              <strong className="text-[#622024]"> логические операторы</strong> (объединяем несколько условий).
             </p>
           </section>
 
           <section id="comparison" className="mb-12 scroll-mt-8">
-            <h2 className="text-2xl font-bold mb-6">Операции сравнения</h2>
-            <p className="text-slate-700 leading-relaxed mb-6">
+            <h2 className="text-2xl font-bold mb-6 text-[#25344F]">Операции сравнения</h2>
+            <p className="text-[#4A3728] leading-relaxed mb-6">
               Их шесть. Все они работают одинаково: берут два значения, сравнивают и возвращают true или false.
             </p>
 
             <div className="space-y-6">
               <div>
-                <h3 className="text-lg font-semibold mb-3">
-                  <code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm font-mono">==</code> — равно
+                <h3 className="text-lg font-semibold mb-3 text-[#25344F]">
+                  <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded text-sm font-mono text-[#622024]">==</code> — равно
                 </h3>
-                <p className="text-slate-700 leading-relaxed mb-3">
-                  Проверяет, равны ли два значения. <strong>Важно:</strong> не путай с одним знаком <code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm font-mono">=</code> — это присваивание (положить значение в переменную).
+                <p className="text-[#4A3728] leading-relaxed mb-3">
+                  Проверяет, равны ли два значения. <strong className="text-[#622024]">Важно:</strong> не путай с одним знаком <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded text-sm font-mono text-[#622024]">=</code> — это присваивание (положить значение в переменную).
                 </p>
-                <div className="bg-slate-900 text-slate-100 rounded-lg p-5 overflow-x-auto">
+                <div className="bg-[#25344F] text-[#FFEEE0] rounded-lg p-5 overflow-x-auto border border-[#677B91]/30">
 <pre className="text-sm font-mono leading-relaxed">{`int a = 10;
 int b = 4;
 
@@ -134,13 +140,13 @@ bool d = (a == 10);  // true   (10 равно 10)`}</pre>
               </div>
 
               <div>
-                <h3 className="text-lg font-semibold mb-3">
-                  <code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm font-mono">!=</code> — не равно
+                <h3 className="text-lg font-semibold mb-3 text-[#25344F]">
+                  <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded text-sm font-mono text-[#622024]">!=</code> — не равно
                 </h3>
-                <p className="text-slate-700 leading-relaxed mb-3">
-                  Работает наоборот: возвращает true, если значения <strong>разные</strong>.
+                <p className="text-[#4A3728] leading-relaxed mb-3">
+                  Работает наоборот: возвращает true, если значения <strong className="text-[#622024]">разные</strong>.
                 </p>
-                <div className="bg-slate-900 text-slate-100 rounded-lg p-5 overflow-x-auto">
+                <div className="bg-[#25344F] text-[#FFEEE0] rounded-lg p-5 overflow-x-auto border border-[#677B91]/30">
 <pre className="text-sm font-mono leading-relaxed">{`int a = 10;
 int b = 4;
 
@@ -150,10 +156,10 @@ bool d = (a != 10);  // false  (10 равно 10, значит "не равно"
               </div>
 
               <div>
-                <h3 className="text-lg font-semibold mb-3">
-                  <code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm font-mono">&lt; &gt;</code> — меньше / больше
+                <h3 className="text-lg font-semibold mb-3 text-[#25344F]">
+                  <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded text-sm font-mono text-[#622024]">&lt; &gt;</code> — меньше / больше
                 </h3>
-                <div className="bg-slate-900 text-slate-100 rounded-lg p-5 overflow-x-auto">
+                <div className="bg-[#25344F] text-[#FFEEE0] rounded-lg p-5 overflow-x-auto border border-[#677B91]/30">
 <pre className="text-sm font-mono leading-relaxed">{`int a = 10;
 int b = 4;
 
@@ -163,13 +169,13 @@ bool d = (a > b);    // true   (10 больше 4)`}</pre>
               </div>
 
               <div>
-                <h3 className="text-lg font-semibold mb-3">
-                  <code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm font-mono">&lt;= &gt;=</code> — меньше или равно / больше или равно
+                <h3 className="text-lg font-semibold mb-3 text-[#25344F]">
+                  <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded text-sm font-mono text-[#622024]">&lt;= &gt;=</code> — меньше или равно / больше или равно
                 </h3>
-                <p className="text-slate-700 leading-relaxed mb-3">
+                <p className="text-[#4A3728] leading-relaxed mb-3">
                   Полезно, когда нужно включить пограничное значение. Например, "проходной балл — 60 или выше".
                 </p>
-                <div className="bg-slate-900 text-slate-100 rounded-lg p-5 overflow-x-auto">
+                <div className="bg-[#25344F] text-[#FFEEE0] rounded-lg p-5 overflow-x-auto border border-[#677B91]/30">
 <pre className="text-sm font-mono leading-relaxed">{`int score = 60;
 
 bool passed = (score >= 60);   // true  (60 >= 60 — да)
@@ -178,33 +184,33 @@ bool failed = (score < 60);    // false (60 не меньше 60)`}</pre>
               </div>
             </div>
 
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mt-8">
-              <p className="text-sm text-amber-900">
-                <strong>⚠ Самая частая ошибка новичков:</strong> написать <code className="px-1.5 py-0.5 bg-amber-100 rounded font-mono">=</code> вместо <code className="px-1.5 py-0.5 bg-amber-100 rounded font-mono">==</code>.
+            <div className="bg-[#622024]/10 border border-[#622024]/30 rounded-lg p-4 mt-8">
+              <p className="text-sm text-[#622024]">
+                <strong>⚠ Самая частая ошибка новичков:</strong> написать <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded font-mono">=</code> вместо <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded font-mono">==</code>.
                 <br /><br />
-                <code className="px-1.5 py-0.5 bg-amber-100 rounded font-mono">if (health = 0)</code> — это <strong>ошибка</strong>. Ты кладёшь 0 в health, а не проверяешь.
+                <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded font-mono">if (health = 0)</code> — это <strong>ошибка</strong>. Ты кладёшь 0 в health, а не проверяешь.
                 <br />
-                <code className="px-1.5 py-0.5 bg-amber-100 rounded font-mono">if (health == 0)</code> — это <strong>правильно</strong>. Ты спрашиваешь "health равен нулю?".
+                <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded font-mono">if (health == 0)</code> — это <strong>правильно</strong>. Ты спрашиваешь "health равен нулю?".
               </p>
             </div>
           </section>
 
           <section id="logical" className="mb-12 scroll-mt-8">
-            <h2 className="text-2xl font-bold mb-6">Логические операторы</h2>
-            <p className="text-slate-700 leading-relaxed mb-6">
+            <h2 className="text-2xl font-bold mb-6 text-[#25344F]">Логические операторы</h2>
+            <p className="text-[#4A3728] leading-relaxed mb-6">
               Операции сравнения отвечают на один вопрос. А если нужно проверить сразу несколько?
               Например: "игрок жив И у него есть патроны". Для этого есть логические операторы.
             </p>
 
             <div className="space-y-6">
               <div>
-                <h3 className="text-lg font-semibold mb-3">
-                  <code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm font-mono">&amp;&amp;</code> — И
+                <h3 className="text-lg font-semibold mb-3 text-[#25344F]">
+                  <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded text-sm font-mono text-[#622024]">&amp;&amp;</code> — И
                 </h3>
-                <p className="text-slate-700 leading-relaxed mb-3">
-                  Возвращает true, только если <strong>оба</strong> условия true. Хотя бы одно false — результат false.
+                <p className="text-[#4A3728] leading-relaxed mb-3">
+                  Возвращает true, только если <strong className="text-[#622024]">оба</strong> условия true. Хотя бы одно false — результат false.
                 </p>
-                <div className="bg-slate-900 text-slate-100 rounded-lg p-5 overflow-x-auto">
+                <div className="bg-[#25344F] text-[#FFEEE0] rounded-lg p-5 overflow-x-auto border border-[#677B91]/30">
 <pre className="text-sm font-mono leading-relaxed">{`bool isAlive = true;
 int ammo = 15;
 
@@ -217,13 +223,13 @@ canShoot = isAlive && (ammo > 0);  // false (патронов нет)`}</pre>
               </div>
 
               <div>
-                <h3 className="text-lg font-semibold mb-3">
-                  <code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm font-mono">||</code> — ИЛИ
+                <h3 className="text-lg font-semibold mb-3 text-[#25344F]">
+                  <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded text-sm font-mono text-[#622024]">||</code> — ИЛИ
                 </h3>
-                <p className="text-slate-700 leading-relaxed mb-3">
-                  Возвращает true, если <strong>хотя бы одно</strong> условие true. Оба false — только тогда false.
+                <p className="text-[#4A3728] leading-relaxed mb-3">
+                  Возвращает true, если <strong className="text-[#622024]">хотя бы одно</strong> условие true. Оба false — только тогда false.
                 </p>
-                <div className="bg-slate-900 text-slate-100 rounded-lg p-5 overflow-x-auto">
+                <div className="bg-[#25344F] text-[#FFEEE0] rounded-lg p-5 overflow-x-auto border border-[#677B91]/30">
 <pre className="text-sm font-mono leading-relaxed">{`bool hasKeyCard = false;
 bool knowsPassword = true;
 
@@ -233,13 +239,13 @@ bool canOpen = hasKeyCard || knowsPassword;  // true`}</pre>
               </div>
 
               <div>
-                <h3 className="text-lg font-semibold mb-3">
-                  <code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm font-mono">!</code> — НЕ (отрицание)
+                <h3 className="text-lg font-semibold mb-3 text-[#25344F]">
+                  <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded text-sm font-mono text-[#622024]">!</code> — НЕ (отрицание)
                 </h3>
-                <p className="text-slate-700 leading-relaxed mb-3">
+                <p className="text-[#4A3728] leading-relaxed mb-3">
                   Переворачивает значение: true становится false, false становится true. Ставится перед переменной.
                 </p>
-                <div className="bg-slate-900 text-slate-100 rounded-lg p-5 overflow-x-auto">
+                <div className="bg-[#25344F] text-[#FFEEE0] rounded-lg p-5 overflow-x-auto border border-[#677B91]/30">
 <pre className="text-sm font-mono leading-relaxed">{`bool isDead = false;
 
 // "Если НЕ мёртв" — то есть если жив
@@ -251,13 +257,13 @@ if (!isDead)
               </div>
 
               <div>
-                <h3 className="text-lg font-semibold mb-3">
-                  <code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm font-mono">^</code> — исключающее ИЛИ
+                <h3 className="text-lg font-semibold mb-3 text-[#25344F]">
+                  <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded text-sm font-mono text-[#622024]">^</code> — исключающее ИЛИ
                 </h3>
-                <p className="text-slate-700 leading-relaxed mb-3">
-                  Возвращает true, если <strong>только одно</strong> из условий true (но не оба сразу). В играх используется редко, но знать полезно.
+                <p className="text-[#4A3728] leading-relaxed mb-3">
+                  Возвращает true, если <strong className="text-[#622024]">только одно</strong> из условий true (но не оба сразу). В играх используется редко, но знать полезно.
                 </p>
-                <div className="bg-slate-900 text-slate-100 rounded-lg p-5 overflow-x-auto">
+                <div className="bg-[#25344F] text-[#FFEEE0] rounded-lg p-5 overflow-x-auto border border-[#677B91]/30">
 <pre className="text-sm font-mono leading-relaxed">{`bool a = true;
 bool b = false;
 
@@ -269,20 +275,20 @@ bool d = a ^ true; // false (оба true — исключающее ИЛИ не 
           </section>
 
           <section id="lazy" className="mb-12 scroll-mt-8">
-            <h2 className="text-2xl font-bold mb-6">Разница между | и || (а также & и &&)</h2>
-            <p className="text-slate-700 leading-relaxed mb-6">
-              Ты мог заметить: есть одинарные знаки (<code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm font-mono">|</code> и <code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm font-mono">&amp;</code>) и двойные (<code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm font-mono">||</code> и <code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm font-mono">&amp;&amp;</code>).
+            <h2 className="text-2xl font-bold mb-6 text-[#25344F]">Разница между | и || (а также & и &&)</h2>
+            <p className="text-[#4A3728] leading-relaxed mb-6">
+              Ты мог заметить: есть одинарные знаки (<code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded text-sm font-mono text-[#622024]">|</code> и <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded text-sm font-mono text-[#622024]">&amp;</code>) и двойные (<code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded text-sm font-mono text-[#622024]">||</code> и <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded text-sm font-mono text-[#622024]">&amp;&amp;</code>).
               Они похожи, но работают по-разному.
             </p>
 
-            <div className="bg-slate-50 border border-slate-200 rounded-lg p-5 mb-6">
-              <p className="text-slate-700 mb-3 font-semibold">Двойные знаки (<code className="font-mono">||</code> и <code className="font-mono">&amp;&amp;</code>) — "ленивые":</p>
-              <p className="text-slate-700 text-sm leading-relaxed">
-                Они проверяют условия по порядку и <strong>останавливаются</strong>, как только результат становится понятен.
+            <div className="bg-[#D8B993]/30 border border-[#D8B993] rounded-lg p-5 mb-6">
+              <p className="text-[#4A3728] mb-3 font-semibold">Двойные знаки (<code className="font-mono text-[#622024]">||</code> и <code className="font-mono text-[#622024]">&amp;&amp;</code>) — "ленивые":</p>
+              <p className="text-[#4A3728] text-sm leading-relaxed">
+                Они проверяют условия по порядку и <strong className="text-[#622024]">останавливаются</strong>, как только результат становится понятен.
               </p>
             </div>
 
-            <div className="bg-slate-900 text-slate-100 rounded-lg p-5 overflow-x-auto mb-6">
+            <div className="bg-[#25344F] text-[#FFEEE0] rounded-lg p-5 overflow-x-auto mb-6 border border-[#677B91]/30">
 <pre className="text-sm font-mono leading-relaxed">{`// Пример с || (ИЛИ)
 bool result = (5 > 6) || (4 < 6);
 // Шаг 1: 5 > 6 → false. Результата ещё нет, идём дальше.
@@ -290,35 +296,35 @@ bool result = (5 > 6) || (4 < 6);
 // Итог: true`}</pre>
             </div>
 
-            <p className="text-slate-700 leading-relaxed mb-4">
+            <p className="text-[#4A3728] leading-relaxed mb-4">
               Почему это важно? Представь, что второе условие — это вызов тяжёлой функции, которая грузит файл с диска.
-              С <code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm font-mono">||</code> она даже не запустится, если первое условие уже true.
-              С одинарным <code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm font-mono">|</code> — запустится всегда, даже если результат уже ясен.
+              С <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded text-sm font-mono text-[#622024]">||</code> она даже не запустится, если первое условие уже true.
+              С одинарным <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded text-sm font-mono text-[#622024]">|</code> — запустится всегда, даже если результат уже ясен.
             </p>
 
-            <div className="bg-slate-50 border border-slate-200 rounded-lg p-5 mb-6">
-              <p className="text-slate-700 mb-3 font-semibold">Одинарные знаки (<code className="font-mono">|</code> и <code className="font-mono">&amp;</code>) — проверяют всё:</p>
-              <p className="text-slate-700 text-sm leading-relaxed">
+            <div className="bg-[#D8B993]/30 border border-[#D8B993] rounded-lg p-5 mb-6">
+              <p className="text-[#4A3728] mb-3 font-semibold">Одинарные знаки (<code className="font-mono text-[#622024]">|</code> и <code className="font-mono text-[#622024]">&amp;</code>) — проверяют всё:</p>
+              <p className="text-[#4A3728] text-sm leading-relaxed">
                 Они всегда вычисляют оба условия, даже если результат уже понятен. Используются редко — в основном для побитовых операций над числами.
               </p>
             </div>
 
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
-              <p className="text-sm text-amber-900">
-                <strong> Правило:</strong> в 99% случаев используй двойные знаки — <code className="px-1.5 py-0.5 bg-amber-100 rounded font-mono">&&</code> и <code className="px-1.5 py-0.5 bg-amber-100 rounded font-mono">||</code>.
+            <div className="bg-[#622024]/10 border border-[#622024]/30 rounded-lg p-4">
+              <p className="text-sm text-[#622024]">
+                <strong>Правило:</strong> в 99% случаев используй двойные знаки — <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded font-mono">&&</code> и <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded font-mono">||</code>.
                 Они быстрее и безопаснее. Одинарные оставь для специальных задач.
               </p>
             </div>
           </section>
 
           <section id="practice" className="mb-12 scroll-mt-8">
-            <h2 className="text-2xl font-bold mb-6">Практика в Unity</h2>
-            <p className="text-slate-700 leading-relaxed mb-6">
+            <h2 className="text-2xl font-bold mb-6 text-[#25344F]">Практика в Unity</h2>
+            <p className="text-[#4A3728] leading-relaxed mb-6">
               Сделаем систему проверки: может ли игрок открыть дверь? Нужно иметь ключ-карту ИЛИ знать пароль,
               и при этом быть живым.
             </p>
 
-            <div className="bg-slate-900 text-slate-100 rounded-lg p-6 overflow-x-auto mb-6">
+            <div className="bg-[#25344F] text-[#FFEEE0] rounded-lg p-6 overflow-x-auto mb-6 border border-[#677B91]/30">
 <pre className="text-sm font-mono leading-relaxed">{`using UnityEngine;
 
 public class DoorChecker : MonoBehaviour
@@ -356,48 +362,48 @@ public class DoorChecker : MonoBehaviour
 }`}</pre>
             </div>
 
-            <ol className="space-y-3 text-slate-700 leading-relaxed">
-              <li><strong>1.</strong> Создай скрипт <code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm font-mono">DoorChecker</code> и повесь на объект.</li>
-              <li><strong>2.</strong> В Inspector поиграй с настройками: выключи <code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm font-mono">isAlive</code> — доступ сразу запретится.</li>
-              <li><strong>3.</strong> Включи <code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm font-mono">hasKeyCard</code> и выключи <code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm font-mono">knowsPassword</code> — доступ всё равно будет (сработает ИЛИ).</li>
-              <li><strong>4.</strong> Поставь <code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm font-mono">securityLevel = 3</code> — доступ запретится, даже если есть ключ.</li>
-              <li><strong>5.</strong> Попробуй заменить <code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm font-mono">||</code> на <code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm font-mono">|</code> в коде. Результат не изменится, но теперь ты знаешь, что под капотом работает по-другому.</li>
+            <ol className="space-y-3 text-[#4A3728] leading-relaxed">
+              <li><strong>1.</strong> Создай скрипт <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded text-sm font-mono text-[#622024]">DoorChecker</code> и повесь на объект.</li>
+              <li><strong>2.</strong> В Inspector поиграй с настройками: выключи <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded text-sm font-mono text-[#622024]">isAlive</code> — доступ сразу запретится.</li>
+              <li><strong>3.</strong> Включи <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded text-sm font-mono text-[#622024]">hasKeyCard</code> и выключи <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded text-sm font-mono text-[#622024]">knowsPassword</code> — доступ всё равно будет (сработает ИЛИ).</li>
+              <li><strong>4.</strong> Поставь <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded text-sm font-mono text-[#622024]">securityLevel = 3</code> — доступ запретится, даже если есть ключ.</li>
+              <li><strong>5.</strong> Попробуй заменить <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded text-sm font-mono text-[#622024]">||</code> на <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded text-sm font-mono text-[#622024]">|</code> в коде. Результат не изменится, но теперь ты знаешь, что под капотом работает по-другому.</li>
             </ol>
           </section>
 
           <section id="video" className="mb-12 scroll-mt-8">
-            <h2 className="text-2xl font-bold mb-6">Видеоурок</h2>
-            <div className="aspect-video rounded-lg overflow-hidden border border-slate-200 bg-slate-100 flex items-center justify-center text-slate-500">
+            <h2 className="text-2xl font-bold mb-6 text-[#25344F]">Видеоурок</h2>
+            <div className="aspect-video rounded-lg overflow-hidden border border-[#D8B993] bg-[#25344F] flex items-center justify-center text-[#677B91]">
               <p>Видео будет добавлено после записи</p>
             </div>
           </section>
 
-          <nav className="flex justify-between pt-8 border-t border-slate-200">
-            <Link href="/lessons/2" className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">
+          <nav className="flex justify-between pt-8 border-t border-[#D8B993]">
+            <Link href="/lessons/2" className="text-sm font-medium text-[#6F4D38] hover:text-[#25344F] transition-colors">
               &larr; Предыдущий: Арифметика
             </Link>
-            <Link href="/lessons/4" className="text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors">
+            <Link href="/lessons/4" className="text-sm font-medium text-[#622024] hover:text-[#6F4D38] transition-colors">
               Следующий: Циклы &rarr;
             </Link>
           </nav>
         </article>
 
-        {/* Правый сайдбар - памятки */}
-        <aside className="hidden xl:block w-64 shrink-0 border-l border-slate-100 px-6 py-8 sticky top-0 h-screen overflow-y-auto">
-          <div className="text-xs uppercase tracking-wider text-slate-400 mb-3">Памятка</div>
-          <div className="bg-slate-50 rounded-lg p-4 border border-slate-100">
+        {/* Правый сайдбар — памятка на Tan */}
+        <aside className="hidden xl:block w-64 shrink-0 border-l border-[#D8B993]/50 px-6 py-8 sticky top-0 h-screen overflow-y-auto">
+          <div className="text-xs uppercase tracking-wider text-[#677B91] mb-3">Памятка</div>
+          <div className="bg-[#D8B993]/30 rounded-lg p-4 border border-[#D8B993]">
             <ul className="space-y-3">
               {cheatSheet.map((item) => (
                 <li key={item.op} className="text-sm">
                   <div className="flex items-baseline gap-2">
-                    <code className="font-mono text-blue-600 font-semibold">{item.op}</code>
-                    <span className="text-slate-500 text-xs">{item.desc}</span>
+                    <code className="font-mono text-[#622024] font-semibold">{item.op}</code>
+                    <span className="text-[#6F4D38] text-xs">{item.desc}</span>
                   </div>
-                  <code className="block font-mono text-xs text-slate-700 mt-1 bg-white px-2 py-1 rounded border border-slate-200">
+                  <code className="block font-mono text-xs text-[#25344F] mt-1 bg-[#FFEEE0] px-2 py-1 rounded border border-[#D8B993]">
                     {item.example}
                   </code>
                   {item.note && (
-                    <div className="text-xs text-amber-700 mt-1 flex items-center gap-1">
+                    <div className="text-xs text-[#622024] mt-1 flex items-center gap-1">
                       <span>⚠</span> {item.note}
                     </div>
                   )}

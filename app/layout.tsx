@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Climate_Crisis } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,17 +12,23 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: 'CSharp.Learn',
-  description: 'Основы C# с примерами из Unity',
-}
+const climate = Climate_Crisis({
+  variable: "--font-climate",
+  subsets: ["latin", "cyrillic"],
+  weight: ["400"],
+  display: "swap",
+});
 
+export const metadata: Metadata = {
+  title: "CSharp.Learn",
+  description: "Основы C# с примерами из Unity",
+};
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ru"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${climate.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

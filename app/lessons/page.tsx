@@ -11,64 +11,68 @@ const lessons = [
 
 export default function LessonsPage() {
   return (
-    <main className="min-h-screen bg-white text-slate-900 antialiased">
+    <main className="min-h-screen bg-[#FFEEE0] text-[#4A3728] antialiased">
       <div className="flex">
-        <aside className="hidden lg:flex flex-col w-64 shrink-0 border-r border-slate-100 px-6 py-8 sticky top-0 h-screen overflow-y-auto">
-          <Link href="/" className="text-lg font-semibold tracking-tight mb-6">
-            CSharp<span className="text-slate-400">.Learn</span>
+        {/* Левый сайдбар — Space Cadet */}
+        <aside className="hidden lg:flex flex-col w-64 shrink-0 bg-[#25344F] border-r border-[#677B91]/30 px-6 py-8 sticky top-0 h-screen overflow-y-auto">
+          <Link href="/" className="text-lg font-semibold tracking-tight mb-6 text-white">
+            CSharp<span className="text-[#677B91]">.Learn</span>
           </Link>
-          <div className="text-xs uppercase tracking-wider text-slate-400 mb-3">Разделы</div>
+
+          <div className="text-xs uppercase tracking-wider text-[#677B91] mb-3">Разделы</div>
           <nav className="flex flex-col gap-1 mb-8">
-            <Link href="/lessons" className="text-sm px-3 py-2 rounded-md bg-slate-50 text-slate-900 font-medium">
+            <Link href="/lessons" className="text-sm px-3 py-2 rounded-md bg-[#677B91] text-white font-medium">
               📘 Основы C#
             </Link>
-            <Link href="/unity" className="text-sm px-3 py-2 rounded-md text-slate-600 hover:bg-slate-50 transition-colors">
+            <Link href="/unity" className="text-sm px-3 py-2 rounded-md text-[#D8B993]/80 hover:bg-[#25344F] hover:text-white transition-colors">
               🎮 Введение в Unity
             </Link>
           </nav>
-          <Link 
-            href="/" 
-            className="mt-auto bg-slate-900 text-white px-5 py-2.5 rounded-md text-sm font-medium hover:bg-slate-800 transition-colors text-center"
+
+          <Link
+            href="/"
+            className="mt-auto bg-[#622024] text-white px-5 py-2.5 rounded-md text-sm font-medium hover:bg-[#4A181C] transition-colors text-center"
           >
             &larr; На главную
           </Link>
         </aside>
 
         <div className="flex-1 min-w-0">
-          <nav className="flex items-center justify-between px-8 py-6 border-b border-slate-100 lg:hidden">
-            <Link href="/" className="text-lg font-semibold tracking-tight">
-              CSharp<span className="text-slate-400">.Learn</span>
+          {/* Мобильный навбар */}
+          <nav className="flex items-center justify-between px-8 py-6 border-b border-[#D8B993] bg-[#25344F] lg:hidden">
+            <Link href="/" className="text-lg font-semibold tracking-tight text-white">
+              CSharp<span className="text-[#677B91]">.Learn</span>
             </Link>
-            <Link href="/" className="text-sm text-slate-600 hover:text-slate-900">
+            <Link href="/" className="text-sm text-[#D8B993] hover:text-white">
               &larr; Главная
             </Link>
           </nav>
 
           <section className="px-8 py-16 max-w-3xl">
-            <div className="text-sm font-mono text-slate-400 mb-3">Раздел 1</div>
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Основы C#</h1>
-            <p className="text-lg text-slate-600">
+            <div className="text-sm font-mono text-[#677B91] mb-3">Раздел 1</div>
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-[#25344F]">Основы C#</h1>
+            <p className="text-lg text-[#6F4D38]">
               Фундамент программирования на C# с примерами из Unity. От переменных до методов.
             </p>
           </section>
 
           <section className="px-8 pb-24 max-w-3xl">
-            <div className="border-t border-slate-200">
+            <div className="border-t border-[#D8B993]">
               {lessons.map((lesson) => (
-                <article key={lesson.id} className="border-b border-slate-200 py-8 flex items-start justify-between gap-6">
+                <article key={lesson.id} className="border-b border-[#D8B993] py-8 flex items-start justify-between gap-6">
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-2">
-                      <span className="text-sm font-mono text-slate-400">{String(lesson.id).padStart(2, '0')}</span>
-                      {lesson.locked && <span className="text-xs px-2 py-0.5 bg-slate-100 text-slate-500 rounded">В разработке</span>}
+                      <span className="font-heading text-base text-[#677B91]">{String(lesson.id).padStart(2, '0')}</span>
+                      {lesson.locked && <span className="text-xs px-2 py-0.5 bg-[#D8B993]/40 text-[#6F4D38] rounded">В разработке</span>}
                     </div>
-                    <h2 className="text-xl font-semibold mb-2">{lesson.title}</h2>
-                    <p className="text-slate-600">{lesson.description}</p>
+                    <h2 className="text-xl font-semibold mb-2 text-[#25344F]">{lesson.title}</h2>
+                    <p className="text-[#6F4D38]">{lesson.description}</p>
                   </div>
                   <div className="shrink-0 pt-1">
                     {lesson.locked ? (
-                      <span className="text-sm text-slate-400">—</span>
+                      <span className="text-sm text-[#B0A08A]">—</span>
                     ) : (
-                      <Link href={`/lessons/${lesson.id}`} className="text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors">
+                      <Link href={`/lessons/${lesson.id}`} className="text-sm font-medium text-[#622024] hover:text-[#4A3728] transition-colors">
                         Открыть &rarr;
                       </Link>
                     )}

@@ -12,7 +12,7 @@ interface CheatItem {
   op?: string;
   type?: string;
   desc: string;
-  example: string;
+  example?: string;
   note?: string;
 }
 
@@ -22,72 +22,68 @@ interface MobileMenuProps {
   cheatLabel?: string;
 }
 
+const CREAM = '#FFEEE0';
+const CREAM_DARK = '#F0DCC8';
+const INK = '#2B2118';
+
 export default function MobileMenu({ toc, cheatSheet, cheatLabel = 'Памятка' }: MobileMenuProps) {
   const [isTocOpen, setIsTocOpen] = useState(false);
   const [isCheatOpen, setIsCheatOpen] = useState(false);
 
-  // Блокируем скролл body при открытом меню
   useEffect(() => {
-    if (isTocOpen || isCheatOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
+    document.body.style.overflow = (isTocOpen || isCheatOpen) ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
   }, [isTocOpen, isCheatOpen]);
 
   const getLabel = (item: CheatItem) => item.key || item.op || item.type || '';
 
   return (
     <>
-      {/* Бургеры — видны только на мобильных */}
-      <div className="lg:hidden fixed top-4 left-4 right-4 z-40 flex justify-between pointer-events-none">
+      {/* Бургеры — кружки, видны только на мобильных */}
+      <div className="lg:hidden fixed top-3 left-3 right-3 z-40 flex justify-between pointer-events-none">
+        {/* Левый — содержание */}
         <button
           onClick={() => setIsTocOpen(true)}
-          className="pointer-events-auto p-2 rounded-md bg-white/70 dark:bg-slate-900/70 backdrop-blur border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors"
+          className="pointer-events-auto w-11 h-11 rounded-full flex items-center justify-center shadow-md transition-all active:scale-95"
+          style={{ backgroundColor: CREAM, color: INK, border: `1px solid ${CREAM_DARK}` }}
           aria-label="Открыть содержание"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 12h10M4 18h16" />
+            <path strokeLinecap="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
 
+        {/* Правый — памятка */}
         <button
           onClick={() => setIsCheatOpen(true)}
-          className="pointer-events-auto p-2 rounded-md bg-white/70 dark:bg-slate-900/70 backdrop-blur border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors"
+          className="pointer-events-auto w-11 h-11 rounded-full flex items-center justify-center shadow-md transition-all active:scale-95"
+          style={{ backgroundColor: CREAM, color: INK, border: `1px solid ${CREAM_DARK}` }}
           aria-label="Открыть памятку"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-4-7 4V5z" />
           </svg>
         </button>
       </div>
 
-      {/* Overlay */}
+      {/* Затемнение фона */}
       {(isTocOpen || isCheatOpen) && (
         <div
-          className="lg:hidden fixed inset-0 bg-black/30 backdrop-blur-sm z-40"
-          onClick={() => {
-            setIsTocOpen(false);
-            setIsCheatOpen(false);
-          }}
+          className="lg:hidden fixed inset-0 bg-black/40 z-40"
+          onClick={() => { setIsTocOpen(false); setIsCheatOpen(false); }}
         />
       )}
 
       {/* Левая панель — содержание */}
       <div
-        className={`lg:hidden fixed top-0 left-0 h-full w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-700 z-50 transform transition-transform duration-300 ${
+        className={`lg:hidden fixed top-0 left-0 h-full w-72 z-50 transform transition-transform duration-300 ${
           isTocOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
+        style={{ backgroundColor: CREAM }}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800">
-          <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Содержание</h3>
-          <button
-            onClick={() => setIsTocOpen(false)}
-            className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
-          >
+        <div className="flex items-center justify-between px-5 py-4 border-b" style={{ borderColor: CREAM_DARK }}>
+          <h3 className="text-sm font-semibold" style={{ color: INK }}>Содержание</h3>
+          <button onClick={() => setIsTocOpen(false)} className="p-1" style={{ color: INK }}>
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -99,7 +95,8 @@ export default function MobileMenu({ toc, cheatSheet, cheatLabel = 'Памятк
               key={item.id}
               href={`#${item.id}`}
               onClick={() => setIsTocOpen(false)}
-              className="text-sm px-3 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+              className="text-sm px-3 py-2 rounded-md transition-colors hover:bg-white/60"
+              style={{ color: INK }}
             >
               {item.label}
             </a>
@@ -109,16 +106,14 @@ export default function MobileMenu({ toc, cheatSheet, cheatLabel = 'Памятк
 
       {/* Правая панель — памятка */}
       <div
-        className={`lg:hidden fixed top-0 right-0 h-full w-72 bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-700 z-50 transform transition-transform duration-300 ${
+        className={`lg:hidden fixed top-0 right-0 h-full w-72 z-50 transform transition-transform duration-300 ${
           isCheatOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
+        style={{ backgroundColor: CREAM }}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800">
-          <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{cheatLabel}</h3>
-          <button
-            onClick={() => setIsCheatOpen(false)}
-            className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
-          >
+        <div className="flex items-center justify-between px-5 py-4 border-b" style={{ borderColor: CREAM_DARK }}>
+          <h3 className="text-sm font-semibold" style={{ color: INK }}>{cheatLabel}</h3>
+          <button onClick={() => setIsCheatOpen(false)} className="p-1" style={{ color: INK }}>
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -129,16 +124,19 @@ export default function MobileMenu({ toc, cheatSheet, cheatLabel = 'Памятк
             {cheatSheet.map((item, idx) => (
               <li key={idx} className="text-sm">
                 <div className="flex items-baseline gap-2">
-                  <code className="font-mono text-blue-600 dark:text-blue-400 font-semibold">
-                    {getLabel(item)}
-                  </code>
-                  <span className="text-slate-500 dark:text-slate-400 text-xs">{item.desc}</span>
+                  <code className="font-mono font-semibold text-[#622024]">{getLabel(item)}</code>
+                  <span className="text-xs text-[#6F4D38]">{item.desc}</span>
                 </div>
-                <code className="block font-mono text-xs text-slate-700 dark:text-slate-300 mt-1 bg-slate-50 dark:bg-slate-800 px-2 py-1 rounded border border-slate-200 dark:border-slate-700">
-                  {item.example}
-                </code>
+                {item.example && (
+                  <code
+                    className="block font-mono text-xs mt-1 px-2 py-1 rounded border"
+                    style={{ color: INK, backgroundColor: 'rgba(255,255,255,0.6)', borderColor: CREAM_DARK }}
+                  >
+                    {item.example}
+                  </code>
+                )}
                 {item.note && (
-                  <div className="text-xs text-amber-700 dark:text-amber-400 mt-1 flex items-center gap-1">
+                  <div className="text-xs text-[#622024] mt-1 flex items-center gap-1">
                     <span>⚠</span> {item.note}
                   </div>
                 )}

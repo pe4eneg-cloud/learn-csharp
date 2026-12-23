@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import MobileMenu from '@/components/MobileMenu';
 
 const unityLessons = [
   { id: 1, title: 'Знакомство с интерфейсом Unity', description: 'Окна Scene, Game, Hierarchy, Project, Inspector.' },
@@ -59,24 +60,25 @@ const quizData = [
 
 export default function UnityLesson1Page() {
   return (
-    <main className="min-h-screen bg-white text-slate-900 antialiased">
+    <main className="min-h-screen bg-[#FFEEE0] text-[#4A3728] antialiased">
       <div className="flex">
-        <aside className="hidden lg:flex flex-col w-64 shrink-0 border-r border-slate-100 px-6 py-8 sticky top-0 h-screen overflow-y-auto">
-          <Link href="/" className="text-lg font-semibold tracking-tight mb-6">
-            CSharp<span className="text-slate-400">.Learn</span>
+        {/* Левый сайдбар — Space Cadet */}
+        <aside className="hidden lg:flex flex-col w-64 shrink-0 bg-[#25344F] border-r border-[#677B91]/30 px-6 py-8 sticky top-0 h-screen overflow-y-auto">
+          <Link href="/" className="text-lg font-semibold tracking-tight mb-6 text-white">
+            CSharp<span className="text-[#677B91]">.Learn</span>
           </Link>
 
-          <div className="text-xs uppercase tracking-wider text-slate-400 mb-3">Разделы</div>
+          <div className="text-xs uppercase tracking-wider text-[#677B91] mb-3">Разделы</div>
           <nav className="flex flex-col gap-1 mb-8">
-            <Link href="/lessons" className="text-sm px-3 py-2 rounded-md text-slate-600 hover:bg-slate-50 transition-colors">
+            <Link href="/lessons" className="text-sm px-3 py-2 rounded-md text-[#D8B993]/80 hover:bg-[#25344F] hover:text-white transition-colors">
               📘 Основы C#
             </Link>
-            <Link href="/unity" className="text-sm px-3 py-2 rounded-md bg-slate-50 text-slate-900 font-medium">
+            <Link href="/unity" className="text-sm px-3 py-2 rounded-md bg-[#677B91] text-white font-medium">
               🎮 Введение в Unity
             </Link>
           </nav>
 
-          <div className="text-xs uppercase tracking-wider text-slate-400 mb-3">Уроки Unity</div>
+          <div className="text-xs uppercase tracking-wider text-[#677B91] mb-3">Уроки Unity</div>
           <nav className="flex flex-col gap-1 mb-8">
             {unityLessons.map((l) => (
               <Link
@@ -84,10 +86,10 @@ export default function UnityLesson1Page() {
                 href={l.locked ? '#' : `/unity/${l.id}`}
                 className={`text-sm px-3 py-2 rounded-md transition-colors ${
                   l.locked
-                    ? 'text-slate-300 cursor-not-allowed'
+                    ? 'text-[#677B91]/40 cursor-not-allowed'
                     : l.id === 1
-                    ? 'bg-slate-50 text-slate-900 font-medium'
-                    : 'text-slate-600 hover:bg-slate-50'
+                    ? 'bg-[#677B91] text-white font-medium'
+                    : 'text-[#D8B993]/80 hover:bg-[#25344F] hover:text-white'
                 }`}
               >
                 {String(l.id).padStart(2, '0')}. {l.title}
@@ -95,207 +97,221 @@ export default function UnityLesson1Page() {
             ))}
           </nav>
 
-          <div className="text-xs uppercase tracking-wider text-slate-400 mb-3">Содержание</div>
+          <div className="text-xs uppercase tracking-wider text-[#677B91] mb-3">Содержание</div>
           <nav className="flex flex-col gap-1 mb-8">
             {toc.map((item) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className="text-sm px-3 py-2 rounded-md text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors"
+                className="text-sm px-3 py-2 rounded-md text-[#D8B993]/80 hover:bg-[#25344F] hover:text-white transition-colors"
               >
                 {item.label}
               </a>
             ))}
           </nav>
 
-          <Link href="/unity" className="mt-auto text-sm text-slate-500 hover:text-slate-900 transition-colors">
+          <Link href="/unity" className="mt-auto text-sm text-[#677B91] hover:text-white transition-colors">
             &larr; К списку уроков
           </Link>
         </aside>
 
-        <article className="flex-1 min-w-0 px-8 py-16 max-w-4xl">
-          <header className="mb-12">
-            <div className="text-sm font-mono text-slate-400 mb-3">Unity · Урок 01</div>
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Знакомство с интерфейсом Unity</h1>
-            <p className="text-lg text-slate-600 leading-relaxed">
-              Разбираемся, как устроен редактор Unity. Изучаем главные окна и горячие клавиши,
-              без которых невозможно работать.
-            </p>
-          </header>
+        {/* Мобильные бургеры */}
+        <MobileMenu toc={toc} cheatSheet={cheatSheet} />
 
-          <section id="intro" className="mb-12 scroll-mt-8">
-            <h2 className="text-2xl font-bold mb-6">Что такое Unity?</h2>
-            <p className="text-slate-700 leading-relaxed mb-6">
-              <strong>Unity</strong> — это игровой движок, программа, в которой создаются игры.
-              На нём сделаны <em>Hollow Knight</em>, <em>Cuphead</em>, <em>Among Us</em>, <em>Escape from Tarkov</em> и тысячи других.
-            </p>
-            <p className="text-slate-700 leading-relaxed mb-6">
-              Unity бесплатен для обучения и небольших проектов. Он работает на Windows и Mac,
-              а игры можно собирать под PC, телефоны, консоли и даже веб.
-            </p>
-            <div className="bg-slate-50 border border-slate-200 rounded-lg p-5">
-              <p className="text-slate-700 font-medium mb-2">Что нужно для старта:</p>
-              <ul className="space-y-1 text-slate-700 text-sm">
-                <li>• <strong>Unity Hub</strong> — менеджер версий Unity (скачать с unity.com)</li>
-                <li>• <strong>Unity Editor</strong> — сам редактор (версия 2022 LTS или новее)</li>
-                <li>• <strong>Visual Studio</strong> — редактор кода (устанавливается вместе с Unity)</li>
-              </ul>
-            </div>
-          </section>
+        {/* Центрированная область: текст + памятка рядом */}
+        <div className="flex-1 min-w-0 flex justify-center">
+          <div className="flex gap-10 w-full max-w-6xl px-6 md:px-10 py-16">
 
-          <section id="windows" className="mb-12 scroll-mt-8">
-            <h2 className="text-2xl font-bold mb-6">Главные окна редактора</h2>
-            <p className="text-slate-700 leading-relaxed mb-6">
-              Когда ты открываешь Unity, видишь несколько панелей. Каждая отвечает за свою задачу.
-              Давай разберём пять главных.
-            </p>
+            {/* Основной контент */}
+            <article className="flex-1 min-w-0 max-w-3xl">
+              <header className="mb-12">
+                <div className="text-sm font-mono text-[#677B91] mb-3">Unity · Урок 01</div>
+                <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6 text-[#25344F]">Знакомство с интерфейсом Unity</h1>
+                <p className="text-lg text-[#6F4D38] leading-relaxed">
+                  Разбираемся, как устроен редактор Unity. Изучаем главные окна и горячие клавиши,
+                  без которых невозможно работать.
+                </p>
+              </header>
 
-            <div className="grid md:grid-cols-2 gap-4">
-              {[
-                { name: 'Scene', desc: '3D-вид сцены. Здесь ты расставляешь объекты.' },
-                { name: 'Game', desc: 'То, как игру видит игрок. Показывает результат при нажатии Play.' },
-                { name: 'Hierarchy', desc: 'Список всех объектов на сцене. Как оглавление.' },
-                { name: 'Project', desc: 'Все файлы проекта: скрипты, модели, текстуры, звуки.' },
-                { name: 'Inspector', desc: 'Свойства выбранного объекта. Здесь настраиваем всё.' },
-              ].map((w) => (
-                <div key={w.name} className="bg-slate-50 border border-slate-200 rounded-lg p-4">
-                  <h3 className="font-semibold mb-1">{w.name}</h3>
-                  <p className="text-sm text-slate-600">{w.desc}</p>
+              <section id="intro" className="mb-12 scroll-mt-8">
+                <h2 className="text-2xl font-bold mb-6 text-[#25344F]">Что такое Unity?</h2>
+                <p className="text-[#4A3728] leading-relaxed mb-6">
+                  <strong className="text-[#622024]">Unity</strong> — это игровой движок, программа, в которой создаются игры.
+                  На нём сделаны <em>Hollow Knight</em>, <em>Cuphead</em>, <em>Among Us</em>, <em>Escape from Tarkov</em> и тысячи других.
+                </p>
+                <p className="text-[#4A3728] leading-relaxed mb-6">
+                  Unity бесплатен для обучения и небольших проектов. Он работает на Windows и Mac,
+                  а игры можно собирать под PC, телефоны, консоли и даже веб.
+                </p>
+                <div className="bg-[#D8B993]/30 border border-[#D8B993] rounded-lg p-5">
+                  <p className="text-[#4A3728] font-medium mb-2">Что нужно для старта:</p>
+                  <ul className="space-y-1 text-[#4A3728] text-sm">
+                    <li>• <strong className="text-[#622024]">Unity Hub</strong> — менеджер версий Unity (скачать с unity.com)</li>
+                    <li>• <strong className="text-[#622024]">Unity Editor</strong> — сам редактор (версия 2022 LTS или новее)</li>
+                    <li>• <strong className="text-[#622024]">Visual Studio</strong> — редактор кода (устанавливается вместе с Unity)</li>
+                  </ul>
                 </div>
-              ))}
-            </div>
-          </section>
+              </section>
 
-          <section id="scene-view" className="mb-12 scroll-mt-8">
-            <h2 className="text-2xl font-bold mb-6">Окно Scene</h2>
-            <p className="text-slate-700 leading-relaxed mb-4">
-              Это твоё рабочее пространство. Здесь ты видишь сцену в 3D и расставляешь объекты.
-            </p>
-            <p className="text-slate-700 leading-relaxed mb-4">
-              <strong>Управление камерой в Scene:</strong>
-            </p>
-            <ul className="space-y-2 text-slate-700 leading-relaxed">
-              <li>• <strong>Alt + ЛКМ</strong> — вращать камеру вокруг точки</li>
-              <li>• <strong>Alt + ПКМ</strong> — перемещать камеру (панорама)</li>
-              <li>• <strong>Колёсико мыши</strong> — приближать/отдалять</li>
-              <li>• <strong>F</strong> — сфокусироваться на выбранном объекте</li>
-            </ul>
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mt-4">
-              <p className="text-sm text-amber-900">
-                <strong>⚠ Запомни:</strong> Scene — это вид редактора. Game — это вид игрока.
-                Не путай их: в Scene ты строишь, в Game — тестируешь.
-              </p>
-            </div>
-          </section>
+              <section id="windows" className="mb-12 scroll-mt-8">
+                <h2 className="text-2xl font-bold mb-6 text-[#25344F]">Главные окна редактора</h2>
+                <p className="text-[#4A3728] leading-relaxed mb-6">
+                  Когда ты открываешь Unity, видишь несколько панелей. Каждая отвечает за свою задачу.
+                  Давай разберём пять главных.
+                </p>
 
-          <section id="hierarchy" className="mb-12 scroll-mt-8">
-            <h2 className="text-2xl font-bold mb-6">Окно Hierarchy</h2>
-            <p className="text-slate-700 leading-relaxed mb-4">
-              Здесь список всех объектов на сцене. Каждый куб, камера, свет — всё здесь.
-            </p>
-            <p className="text-slate-700 leading-relaxed mb-4">
-              <strong>Основные действия:</strong>
-            </p>
-            <ul className="space-y-2 text-slate-700 leading-relaxed">
-              <li>• <strong>ПКМ → 3D Object</strong> — создать новый объект (куб, сферу, камеру)</li>
-              <li>• <strong>Перетащить объект на другой</strong> — сделать дочерним (родитель-потомок)</li>
-              <li>• <strong>Delete</strong> — удалить выбранный объект</li>
-              <li>• <strong>Ctrl + D</strong> — дублировать объект</li>
-            </ul>
-          </section>
+                <div className="grid md:grid-cols-2 gap-4">
+                  {[
+                    { name: 'Scene', desc: '3D-вид сцены. Здесь ты расставляешь объекты.' },
+                    { name: 'Game', desc: 'То, как игру видит игрок. Показывает результат при нажатии Play.' },
+                    { name: 'Hierarchy', desc: 'Список всех объектов на сцене. Как оглавление.' },
+                    { name: 'Project', desc: 'Все файлы проекта: скрипты, модели, текстуры, звуки.' },
+                    { name: 'Inspector', desc: 'Свойства выбранного объекта. Здесь настраиваем всё.' },
+                  ].map((w) => (
+                    <div key={w.name} className="bg-[#D8B993]/30 border border-[#D8B993] rounded-lg p-4">
+                      <h3 className="font-semibold mb-1 text-[#25344F]">{w.name}</h3>
+                      <p className="text-sm text-[#6F4D38]">{w.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
 
-          <section id="project" className="mb-12 scroll-mt-8">
-            <h2 className="text-2xl font-bold mb-6">Окно Project</h2>
-            <p className="text-slate-700 leading-relaxed mb-4">
-              Это файловый менеджер твоего проекта. Все ассеты (модели, текстуры, скрипты, звуки)
-              лежат здесь.
-            </p>
-            <p className="text-slate-700 leading-relaxed mb-4">
-              <strong>Важные папки:</strong>
-            </p>
-            <ul className="space-y-2 text-slate-700 leading-relaxed">
-              <li>• <strong>Assets/Scripts</strong> — сюда клади C# скрипты</li>
-              <li>• <strong>Assets/Prefabs</strong> — готовые объекты-заготовки</li>
-              <li>• <strong>Assets/Scenes</strong> — файлы сцен (.unity)</li>
-            </ul>
-            <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 mt-4">
-              <p className="text-sm text-slate-700">
-                <strong>💡 Совет:</strong> сразу наведи порядок в папках. Через месяц скажешь себе спасибо.
-              </p>
-            </div>
-          </section>
+              <section id="scene-view" className="mb-12 scroll-mt-8">
+                <h2 className="text-2xl font-bold mb-6 text-[#25344F]">Окно Scene</h2>
+                <p className="text-[#4A3728] leading-relaxed mb-4">
+                  Это твоё рабочее пространство. Здесь ты видишь сцену в 3D и расставляешь объекты.
+                </p>
+                <p className="text-[#4A3728] leading-relaxed mb-4">
+                  <strong className="text-[#622024]">Управление камерой в Scene:</strong>
+                </p>
+                <ul className="space-y-2 text-[#4A3728] leading-relaxed">
+                  <li>• <strong className="text-[#622024]">Alt + ЛКМ</strong> — вращать камеру вокруг точки</li>
+                  <li>• <strong className="text-[#622024]">Alt + ПКМ</strong> — перемещать камеру (панорама)</li>
+                  <li>• <strong className="text-[#622024]">Колёсико мыши</strong> — приближать/отдалять</li>
+                  <li>• <strong className="text-[#622024]">F</strong> — сфокусироваться на выбранном объекте</li>
+                </ul>
+                <div className="bg-[#622024]/10 border border-[#622024]/30 rounded-lg p-4 mt-4">
+                  <p className="text-sm text-[#622024]">
+                    <strong>⚠ Запомни:</strong> Scene — это вид редактора. Game — это вид игрока.
+                    Не путай их: в Scene ты строишь, в Game — тестируешь.
+                  </p>
+                </div>
+              </section>
 
-          <section id="inspector" className="mb-12 scroll-mt-8">
-            <h2 className="text-2xl font-bold mb-6">Окно Inspector</h2>
-            <p className="text-slate-700 leading-relaxed mb-4">
-              Показывает свойства выбранного объекта. Здесь ты меняешь позицию, цвет, размер,
-              добавляешь компоненты.
-            </p>
-            <p className="text-slate-700 leading-relaxed mb-4">
-              <strong>Что можно делать:</strong>
-            </p>
-            <ul className="space-y-2 text-slate-700 leading-relaxed">
-              <li>• Менять позицию, поворот, масштаб (компонент Transform)</li>
-              <li>• Добавлять компоненты кнопкой <strong>Add Component</strong></li>
-              <li>• Настраивать параметры компонентов (цвет света, массу Rigidbody и т.д.)</li>
-              <li>• Перетаскивать объекты из Hierarchy прямо в поля компонентов</li>
-            </ul>
-          </section>
+              <section id="hierarchy" className="mb-12 scroll-mt-8">
+                <h2 className="text-2xl font-bold mb-6 text-[#25344F]">Окно Hierarchy</h2>
+                <p className="text-[#4A3728] leading-relaxed mb-4">
+                  Здесь список всех объектов на сцене. Каждый куб, камера, свет — всё здесь.
+                </p>
+                <p className="text-[#4A3728] leading-relaxed mb-4">
+                  <strong className="text-[#622024]">Основные действия:</strong>
+                </p>
+                <ul className="space-y-2 text-[#4A3728] leading-relaxed">
+                  <li>• <strong className="text-[#622024]">ПКМ → 3D Object</strong> — создать новый объект (куб, сферу, камеру)</li>
+                  <li>• <strong className="text-[#622024]">Перетащить объект на другой</strong> — сделать дочерним (родитель-потомок)</li>
+                  <li>• <strong className="text-[#622024]">Delete</strong> — удалить выбранный объект</li>
+                  <li>• <strong className="text-[#622024]">Ctrl + D</strong> — дублировать объект</li>
+                </ul>
+              </section>
 
-          <section id="practice" className="mb-12 scroll-mt-8">
-            <h2 className="text-2xl font-bold mb-6">Практика</h2>
-            <p className="text-slate-700 leading-relaxed mb-6">
-              Создадим простую сцену: куб на плоскости с камерой и светом.
-            </p>
-            <ol className="space-y-3 text-slate-700 leading-relaxed">
-              <li><strong>1.</strong> Открой Unity → New Project → 3D Core → Create.</li>
-              <li><strong>2.</strong> В Hierarchy нажми ПКМ → 3D Object → Plane. Появится плоскость (пол).</li>
-              <li><strong>3.</strong> ПКМ → 3D Object → Cube. Куб появится в центре сцены.</li>
-              <li><strong>4.</strong> Выбери куб. В Inspector найди Transform → поменяй Position Y на 0.5 (чтобы куб стоял на полу).</li>
-              <li><strong>5.</strong> Нажми <strong>Play</strong> (треугольник вверху). Увидишь сцену глазами камеры.</li>
-              <li><strong>6.</strong> Нажми Play ещё раз, чтобы выйти из режима игры.</li>
-              <li><strong>7.</strong> Попробуй горячие клавиши: <strong>W</strong> (двигать), <strong>E</strong> (вращать), <strong>R</strong> (масштаб).</li>
-            </ol>
-          </section>
+              <section id="project" className="mb-12 scroll-mt-8">
+                <h2 className="text-2xl font-bold mb-6 text-[#25344F]">Окно Project</h2>
+                <p className="text-[#4A3728] leading-relaxed mb-4">
+                  Это файловый менеджер твоего проекта. Все ассеты (модели, текстуры, скрипты, звуки)
+                  лежат здесь.
+                </p>
+                <p className="text-[#4A3728] leading-relaxed mb-4">
+                  <strong className="text-[#622024]">Важные папки:</strong>
+                </p>
+                <ul className="space-y-2 text-[#4A3728] leading-relaxed">
+                  <li>• <strong className="text-[#622024]">Assets/Scripts</strong> — сюда клади C# скрипты</li>
+                  <li>• <strong className="text-[#622024]">Assets/Prefabs</strong> — готовые объекты-заготовки</li>
+                  <li>• <strong className="text-[#622024]">Assets/Scenes</strong> — файлы сцен (.unity)</li>
+                </ul>
+                <div className="bg-[#D8B993]/30 border border-[#D8B993] rounded-lg p-4 mt-4">
+                  <p className="text-sm text-[#4A3728]">
+                    <strong className="text-[#622024]">💡 Совет:</strong> сразу наведи порядок в папках. Через месяц скажешь себе спасибо.
+                  </p>
+                </div>
+              </section>
 
-          <section id="quiz" className="mb-12 scroll-mt-8">
-            <h2 className="text-2xl font-bold mb-6">Мини-тест</h2>
-            <p className="text-slate-700 leading-relaxed mb-6">
-              Проверь, как запомнил интерфейс.
-            </p>
+              <section id="inspector" className="mb-12 scroll-mt-8">
+                <h2 className="text-2xl font-bold mb-6 text-[#25344F]">Окно Inspector</h2>
+                <p className="text-[#4A3728] leading-relaxed mb-4">
+                  Показывает свойства выбранного объекта. Здесь ты меняешь позицию, цвет, размер,
+                  добавляешь компоненты.
+                </p>
+                <p className="text-[#4A3728] leading-relaxed mb-4">
+                  <strong className="text-[#622024]">Что можно делать:</strong>
+                </p>
+                <ul className="space-y-2 text-[#4A3728] leading-relaxed">
+                  <li>• Менять позицию, поворот, масштаб (компонент Transform)</li>
+                  <li>• Добавлять компоненты кнопкой <strong className="text-[#622024]">Add Component</strong></li>
+                  <li>• Настраивать параметры компонентов (цвет света, массу Rigidbody и т.д.)</li>
+                  <li>• Перетаскивать объекты из Hierarchy прямо в поля компонентов</li>
+                </ul>
+              </section>
 
-            <div className="space-y-6">
-              {quizData.map((q, qIndex) => (
-                <QuizCard key={qIndex} index={qIndex} question={q} />
-              ))}
-            </div>
-          </section>
+              <section id="practice" className="mb-12 scroll-mt-8">
+                <h2 className="text-2xl font-bold mb-6 text-[#25344F]">Практика</h2>
+                <p className="text-[#4A3728] leading-relaxed mb-6">
+                  Создадим простую сцену: куб на плоскости с камерой и светом.
+                </p>
+                <ol className="space-y-3 text-[#4A3728] leading-relaxed">
+                  <li><strong>1.</strong> Открой Unity → New Project → 3D Core → Create.</li>
+                  <li><strong>2.</strong> В Hierarchy нажми ПКМ → 3D Object → Plane. Появится плоскость (пол).</li>
+                  <li><strong>3.</strong> ПКМ → 3D Object → Cube. Куб появится в центре сцены.</li>
+                  <li><strong>4.</strong> Выбери куб. В Inspector найди Transform → поменяй Position Y на 0.5 (чтобы куб стоял на полу).</li>
+                  <li><strong>5.</strong> Нажми <strong className="text-[#622024]">Play</strong> (треугольник вверху). Увидишь сцену глазами камеры.</li>
+                  <li><strong>6.</strong> Нажми Play ещё раз, чтобы выйти из режима игры.</li>
+                  <li><strong>7.</strong> Попробуй горячие клавиши: <strong className="text-[#622024]">W</strong> (двигать), <strong className="text-[#622024]">E</strong> (вращать), <strong className="text-[#622024]">R</strong> (масштаб).</li>
+                </ol>
+              </section>
 
-          <nav className="flex justify-between pt-8 border-t border-slate-200">
-            <Link href="/unity" className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">
-              &larr; К списку уроков Unity
-            </Link>
-            <Link href="/unity/2" className="text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors">
-              Следующий: GameObject и компоненты &rarr;
-            </Link>
-          </nav>
-        </article>
+              <section id="quiz" className="mb-12 scroll-mt-8">
+                <h2 className="text-2xl font-bold mb-6 text-[#25344F]">Мини-тест</h2>
+                <p className="text-[#4A3728] leading-relaxed mb-6">
+                  Проверь, как запомнил интерфейс.
+                </p>
 
-        <aside className="hidden xl:block w-64 shrink-0 border-l border-slate-100 px-6 py-8 sticky top-0 h-screen overflow-y-auto">
-          <div className="text-xs uppercase tracking-wider text-slate-400 mb-3">Горячие клавиши</div>
-          <div className="bg-slate-50 rounded-lg p-4 border border-slate-100">
-            <ul className="space-y-3">
-              {cheatSheet.map((item) => (
-                <li key={item.key} className="text-sm">
-                  <div className="flex items-baseline gap-2">
-                    <code className="font-mono text-blue-600 font-semibold">{item.key}</code>
-                  </div>
-                  <span className="text-slate-500 text-xs">{item.desc}</span>
-                </li>
-              ))}
-            </ul>
+                <div className="space-y-6">
+                  {quizData.map((q, qIndex) => (
+                    <QuizCard key={qIndex} index={qIndex} question={q} />
+                  ))}
+                </div>
+              </section>
+
+              <nav className="flex justify-between pt-8 border-t border-[#D8B993]">
+                <Link href="/unity" className="text-sm font-medium text-[#6F4D38] hover:text-[#25344F] transition-colors">
+                  &larr; К списку уроков Unity
+                </Link>
+                <Link href="/unity/2" className="text-sm font-medium text-[#622024] hover:text-[#6F4D38] transition-colors">
+                  Следующий: GameObject и компоненты &rarr;
+                </Link>
+              </nav>
+            </article>
+
+            {/* Памятка — прилегает прямо к тексту */}
+            <aside className="hidden xl:block w-72 shrink-0">
+              <div className="sticky top-8">
+                <div className="text-xs uppercase tracking-wider text-[#677B91] mb-3">Горячие клавиши</div>
+                <div className="bg-[#D8B993]/30 rounded-lg p-4 border border-[#D8B993]">
+                  <ul className="space-y-3">
+                    {cheatSheet.map((item) => (
+                      <li key={item.key} className="text-sm">
+                        <div className="flex items-baseline gap-2">
+                          <code className="font-mono text-[#622024] font-semibold">{item.key}</code>
+                        </div>
+                        <span className="text-[#6F4D38] text-xs">{item.desc}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </aside>
+
           </div>
-        </aside>
+        </div>
       </div>
     </main>
   );
@@ -314,9 +330,9 @@ function QuizCard({ index, question }: { index: number; question: { q: string; o
   const isCorrect = selected === question.correct;
 
   return (
-    <div className="bg-slate-50 border border-slate-200 rounded-lg p-6">
-      <p className="font-medium text-slate-900 mb-4">
-        <span className="text-slate-400 mr-2">{index + 1}.</span>
+    <div className="bg-[#D8B993]/20 border border-[#D8B993] rounded-lg p-6">
+      <p className="font-medium text-[#25344F] mb-4">
+        <span className="text-[#677B91] mr-2">{index + 1}.</span>
         {question.q}
       </p>
       <div className="space-y-2">
@@ -336,8 +352,8 @@ function QuizCard({ index, question }: { index: number; question: { q: string; o
                   : isWrong
                   ? 'bg-red-100 text-red-900 border border-red-300'
                   : isSelected
-                  ? 'bg-blue-100 text-blue-900 border border-blue-300'
-                  : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-100'
+                  ? 'bg-[#622024]/10 text-[#622024] border border-[#622024]/40'
+                  : 'bg-[#FFEEE0] text-[#4A3728] border border-[#D8B993] hover:bg-[#D8B993]/30'
               } ${checked ? 'cursor-default' : 'cursor-pointer'}`}
             >
               {option}

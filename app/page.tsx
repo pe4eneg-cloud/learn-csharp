@@ -14,27 +14,33 @@ export default function Home() {
     <main className="min-h-screen bg-[#FFEEE0] text-[#4A3728] antialiased">
 
       {/* Навигация — тёмно-синяя плашка */}
-<nav className="bg-[#25344F]">
-  <div className="flex items-center justify-between px-6 md:px-12 py-4 max-w-7xl mx-auto">
-    <Link href="/" className="bg-white text-[#25344F] font-heading text-sm font-bold tracking-[0.2em] uppercase px-4 py-1.5 rounded">
-      CSharp.Learn
-    </Link>
-    <div className="flex items-center gap-4">
-      <Link
-        href="/lessons"
-        className="btn-shimmer bg-[#D8B993] text-[#25344F] px-5 py-2 rounded-md text-sm font-semibold hover:bg-[#E5C9A3] transition-colors"
-      >
-        C# →
-      </Link>
-      <Link
-        href="/unity"
-        className="btn-shimmer bg-[#D8B993] text-[#25344F] px-5 py-2 rounded-md text-sm font-semibold hover:bg-[#E5C9A3] transition-colors"
-      >
-        Unity →
-      </Link>
-    </div>
-  </div>
-</nav>
+      <nav className="bg-[#25344F]">
+        <div className="flex flex-wrap items-center justify-between px-6 md:px-12 py-4 max-w-7xl mx-auto gap-3">
+          <Link href="/" className="bg-white text-[#25344F] font-heading text-sm font-bold tracking-[0.2em] uppercase px-4 py-1.5 rounded">
+            CSharp.Learn
+          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/lessons"
+              className="btn-shimmer bg-[#D8B993] text-[#25344F] px-4 py-2 rounded-md text-sm font-semibold hover:bg-[#E5C9A3] transition-colors"
+            >
+              C# →
+            </Link>
+            <Link
+              href="/unity"
+              className="btn-shimmer bg-[#D8B993] text-[#25344F] px-4 py-2 rounded-md text-sm font-semibold hover:bg-[#E5C9A3] transition-colors"
+            >
+              Unity →
+            </Link>
+            <Link
+              href="/inventory"
+              className="btn-shimmer bg-[#D8B993] text-[#25344F] px-4 py-2 rounded-md text-sm font-semibold hover:bg-[#E5C9A3] transition-colors"
+            >
+              Инвентарь →
+            </Link>
+          </div>
+        </div>
+      </nav>
 
       {/* Hero — tan-карточка */}
       <section className="px-6 md:px-12 py-12 max-w-5xl mx-auto">
@@ -187,7 +193,7 @@ export default function Home() {
         <div className="px-6 md:px-12 py-8 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-sm gap-4">
           <p className="text-[#677B91]">© 2026 CSharp.Learn. Учебный проект.</p>
           <a
-            href="https://t.me/"
+            href="https://t.me/OblivionEmbrace1"
             target="_blank"
             rel="noopener noreferrer"
             className="font-medium text-[#D8B993] hover:text-white transition-colors"

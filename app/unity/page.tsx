@@ -55,10 +55,10 @@ export default function UnityPage() {
           <div className="text-xs uppercase tracking-wider text-[#677B91] mb-3">Разделы</div>
           <nav className="flex flex-col gap-1 mb-8">
             <Link href="/lessons" className="text-sm px-3 py-2 rounded-md text-[#D8B993]/80 hover:bg-[#25344F] hover:text-white transition-colors">
-              📘 Основы C#
+               Основы C#
             </Link>
             <Link href="/unity" className="text-sm px-3 py-2 rounded-md bg-[#677B91] text-white font-medium">
-              🎮 Введение в Unity
+               Введение в Unity
             </Link>
           </nav>
 

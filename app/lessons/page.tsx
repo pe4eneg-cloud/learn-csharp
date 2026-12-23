@@ -28,7 +28,9 @@ export default function LessonsPage() {
                Введение в Unity
             </Link>
           </nav>
-
+            <Link href="/inventory" className="text-sm px-3 py-2 rounded-md text-[#D8B993]/80 hover:bg-[#25344F] hover:text-white transition-colors">
+               Инвентарь Unity
+          </Link>
           <Link
             href="/"
             className="mt-auto bg-[#622024] text-white px-5 py-2.5 rounded-md text-sm font-medium hover:bg-[#4A181C] transition-colors text-center"

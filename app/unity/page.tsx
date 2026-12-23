@@ -60,6 +60,9 @@ export default function UnityPage() {
             <Link href="/unity" className="text-sm px-3 py-2 rounded-md bg-[#677B91] text-white font-medium">
                Введение в Unity
             </Link>
+            <Link href="/inventory" className="text-sm px-3 py-2 rounded-md text-[#D8B993]/80 hover:bg-[#25344F] hover:text-white transition-colors">
+               Инвентарь Unity
+          </Link>
           </nav>
 
           <Link

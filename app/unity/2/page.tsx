@@ -589,7 +589,23 @@ public class GameManager : MonoBehaviour
                   </p>
                 </div>
               </section>
-
+{/* Видео с результатом */}
+<section id="video" className="mb-14 scroll-mt-8">
+  <h2 className="text-2xl font-bold mb-6 text-[#25344F]">🎮 Посмотри, что получится в итоге</h2>
+  <p className="text-[#4A3728] leading-relaxed mb-6">
+    Вот как будет выглядеть и работать твоя игра после выполнения всех этапов. Шарик прыгает, камера следит, платформы спавнятся — всё как в Doodle Jump!
+  </p>
+  <div className="aspect-video rounded-lg overflow-hidden border border-[#D8B993] bg-[#25344F]">
+    <iframe
+      src="https://www.youtube.com/embed/ТВОЙ_ID_ВИДЕО"
+      title="Геймплей 2D-платформера"
+      frameBorder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowFullScreen
+      className="w-full h-full"
+    />
+  </div>
+</section>
               {/* Мини-тест */}
               <section id="quiz" className="mb-14 scroll-mt-8">
                 <h2 className="text-2xl font-bold mb-6 text-[#25344F]">🧠 Мини-тест</h2>

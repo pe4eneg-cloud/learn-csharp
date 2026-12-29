@@ -558,37 +558,6 @@ public class GameManager : MonoBehaviour
                   </p>
                 </div>
               </section>
-
-              {/* Сборка на телефон */}
-              <section id="build" className="mb-14 scroll-mt-8">
-                <h2 className="text-2xl font-bold mb-6 text-[#25344F]">📱 Как выпустить игру на телефон?</h2>
-                <p className="text-[#4A3728] leading-relaxed mb-6">
-                  Чтобы собрать <strong className="text-[#622024]">.apk</strong> для Android:
-                </p>
-                <ol className="space-y-3 text-[#4A3728] leading-relaxed">
-                  <li className="flex gap-3">
-                    <span className="text-[#622024] font-bold shrink-0">1.</span>
-                    <span>Зайди в <code className="px-1.5 py-0.5 bg-[#D8B993]/40 rounded text-sm font-mono text-[#622024]">File → Build Settings</code></span>
-                  </li>
-                  <li className="flex gap-3">
-                    <span className="text-[#622024] font-bold shrink-0">2.</span>
-                    <span>Выбери платформу <strong className="text-[#622024]">Android</strong></span>
-                  </li>
-                  <li className="flex gap-3">
-                    <span className="text-[#622024] font-bold shrink-0">3.</span>
-                    <span>Нажми <strong className="text-[#622024]">Switch Platform</strong> (подожди пару минут)</span>
-                  </li>
-                  <li className="flex gap-3">
-                    <span className="text-[#622024] font-bold shrink-0">4.</span>
-                    <span>Нажми <strong className="text-[#622024]">Build</strong> и выбери папку для сохранения</span>
-                  </li>
-                </ol>
-                <div className="bg-[#D8B993]/30 border border-[#D8B993] rounded-lg p-4 mt-6">
-                  <p className="text-sm text-[#4A3728]">
-                    <strong className="text-[#622024]">💡 Готово!</strong> Игра готова к установке на телефон. Перекинь .apk на устройство и запусти.
-                  </p>
-                </div>
-              </section>
 {/* Видео с результатом */}
 <section id="video" className="mb-14 scroll-mt-8">
   <h2 className="text-2xl font-bold mb-6 text-[#25344F]">🎮 Посмотри, что получится в итоге</h2>
